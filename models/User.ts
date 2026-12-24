@@ -8,6 +8,8 @@ export interface IUser extends Document {
   role: 'owner' | 'customer';
   image?: string;
   purchasedCourses: mongoose.Types.ObjectId[];
+  watchedLessons: mongoose.Types.ObjectId[];
+  lastLessons?: Map<string, string>;
   resetPasswordToken?: string;
   resetPasswordExpiry?: Date;
   createdAt: Date;
@@ -29,6 +31,9 @@ const UserSchema = new Schema<IUser>(
     role: { type: String, enum: ['owner', 'customer'], default: 'customer' },
     image: { type: String },
     purchasedCourses: [{ type: Schema.Types.ObjectId, ref: 'Course' }],
+    watchedLessons: [{ type: Schema.Types.ObjectId }],
+    // courseId -> last opened lessonId
+    lastLessons: { type: Map, of: String },
     resetPasswordToken: { type: String, select: false },
     resetPasswordExpiry: { type: Date, select: false },
   },

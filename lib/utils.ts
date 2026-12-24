@@ -3,7 +3,7 @@ export function cn(...inputs: string[]) {
 }
 
 export function formatPrice(amount: number, currency = 'INR') {
-  return new Intl.NumberFormat('en-IN', {
+  return new Intl.NumberFormat('mr-IN', {
     style: 'currency',
     currency,
     maximumFractionDigits: 0,
@@ -11,7 +11,7 @@ export function formatPrice(amount: number, currency = 'INR') {
 }
 
 export function formatDate(date: string | Date) {
-  return new Date(date).toLocaleDateString('en-IN', {
+  return new Date(date).toLocaleDateString('mr-IN', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -20,12 +20,14 @@ export function formatDate(date: string | Date) {
 }
 
 export function generateSlug(text: string) {
-  return text
+  const slug = text
     .toLowerCase()
     .replace(/[^\w\s-]/g, '')
     .replace(/\s+/g, '-')
     .replace(/-+/g, '-')
-    .trim();
+    .replace(/^-|-$/g, '');
+  // A fully Marathi title leaves nothing usable in the address, so give it a short unique one.
+  return slug || `p-${Date.now().toString(36)}`;
 }
 
 export function truncate(str: string, length: number) {

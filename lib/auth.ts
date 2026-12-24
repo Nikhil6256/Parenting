@@ -60,12 +60,14 @@ export const authOptions: NextAuthOptions = {
       }
       return true;
     },
-    async jwt({ token, user }) {
+    async jwt({ token, user, trigger, session }) {
       // Only runs on first sign-in — set role from the user object, never re-fetch from DB
       if (user) {
         token.id = user.id;
         token.role = (user as any).role;
       }
+      // After a name change on the profile page. Only the name may be updated this way.
+      if (trigger === 'update' && typeof session?.name === 'string') token.name = session.name.slice(0, 100);
       return token;
     },
     async session({ session, token }) {

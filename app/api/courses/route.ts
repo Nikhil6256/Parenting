@@ -4,6 +4,7 @@ import { authOptions } from '@/lib/auth';
 import dbConnect from '@/lib/mongoose';
 import Course from '@/models/Course';
 import { z } from 'zod';
+import { publicCourse } from '@/lib/course';
 import { generateSlug, formatBunnyVideoUrl } from '@/lib/utils';
 
 export async function GET(req: NextRequest) {
@@ -20,7 +21,8 @@ export async function GET(req: NextRequest) {
 
     // Non-admins only see published courses
     const session = await getServerSession(authOptions);
-    if (!session || session.user.role !== 'owner') {
+    const isOwner = session?.user?.role === 'owner';
+    if (!isOwner) {
       filter.status = 'published';
     }
 
@@ -29,7 +31,7 @@ export async function GET(req: NextRequest) {
       .limit(limit)
       .lean();
 
-    return NextResponse.json({ courses: JSON.parse(JSON.stringify(courses)) });
+    return NextResponse.json({ courses: JSON.parse(JSON.stringify(isOwner ? courses : courses.map(publicCourse))) });
   } catch {
     return NextResponse.json({ error: 'Failed to fetch courses' }, { status: 500 });
   }

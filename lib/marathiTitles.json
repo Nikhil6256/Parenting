@@ -1,0 +1,116 @@
+{
+ "modules": {
+  "Module 1: Introduction": "सुरुवात",
+  "Module 2: Calm Mother Blueprint": "शांत आई",
+  "Module 3: Connected Parenting Blueprint": "मुलांशी घट्ट नाते",
+  "Module 4: Happy Learning Blueprint": "आनंदाने अभ्यास",
+  "Module 5: Smart Screen Blueprint": "मोबाईल आणि टीव्ही",
+  "Module 6: Confident Child Blueprint": "आत्मविश्वास",
+  "Module 7: 21 Bonus Challenges": "२१ दिवसांची २१ आव्हाने",
+  "Module 8: Easy Stress Management": "ताण कमी करणे"
+ },
+ "lessons": {
+  "Module 1: Introduction": {
+   "Day 1 Video 1": "दिवस १, व्हिडिओ १",
+   "Day 1 Video 2": "दिवस १, व्हिडिओ २",
+   "Day 1 Video 3": "दिवस १, व्हिडिओ ३",
+   "Day 1 Video 4": "दिवस १, व्हिडिओ ४",
+   "Day 1 Video 5": "दिवस १, व्हिडिओ ५",
+   "Day 2 Video 1": "दिवस २, व्हिडिओ १",
+   "Day 2 Video 2": "दिवस २, व्हिडिओ २",
+   "Day 2 Video 3": "दिवस २, व्हिडिओ ३",
+   "Day 2 Video 4": "दिवस २, व्हिडिओ ४",
+   "Day 2 Video 5": "दिवस २, व्हिडिओ ५",
+   "Day 3 Video 1": "दिवस ३, व्हिडिओ १",
+   "Day 3 Video 2": "दिवस ३, व्हिडिओ २",
+   "Day 3 Video 3": "दिवस ३, व्हिडिओ ३",
+   "Day 3 Video 4": "दिवस ३, व्हिडिओ ४",
+   "Day 3 Video 5": "दिवस ३, व्हिडिओ ५"
+  },
+  "Module 2: Calm Mother Blueprint": {
+   "Video 1 - Introduction": "परिचय",
+   "Video 2 - Self Love and Self Care for Mother": "स्वतःवर प्रेम आणि स्वतःची काळजी",
+   "Video 3 - C.A.L.M Method": "शांत राहण्याची C.A.L.M. पद्धत",
+   "Video 4 - Calm Killers": "मनाची शांतता बिघडवणाऱ्या गोष्टी",
+   "Video 5 - Calm Mother Rituals": "शांत राहण्यासाठी रोजच्या सवयी",
+   "Video 6 - Calm Mother Challenges": "शांत आईसाठी छोटी आव्हाने"
+  },
+  "Module 3: Connected Parenting Blueprint": {
+   "Video 1 - Introduction": "परिचय",
+   "Video 2 - Connected Method": "मुलांशी नाते जोडण्याची पद्धत",
+   "Video 3 - Real Life Situations": "रोजच्या आयुष्यातील खरे प्रसंग",
+   "Video 4 - Daily Connection Rituals": "नाते जपणाऱ्या रोजच्या सवयी",
+   "Video 5 - Connection Killers": "नात्यात दुरावा आणणाऱ्या गोष्टी",
+   "Video 6 - 7 Days Connection Challenge": "नाते घट्ट करण्याचे ७ दिवसांचे आव्हान"
+  },
+  "Module 4: Happy Learning Blueprint": {
+   "Video 1 - Introduction": "परिचय",
+   "Video 2 - L.E.A.R.N Method": "शिकण्याची L.E.A.R.N. पद्धत",
+   "Video 3 - 20 Daily Learning RItuals": "शिकण्याच्या रोजच्या २० सवयी",
+   "Video 4 - Learning Killers": "शिकण्याची आवड कमी करणाऱ्या गोष्टी",
+   "Video 5 - AI Parenting Assistant": "पालकांसाठी AI ची मदत",
+   "Video 6 - 7 Days Happy Learning Challenge": "आनंदाने शिकण्याचे ७ दिवसांचे आव्हान"
+  },
+  "Module 5: Smart Screen Blueprint": {
+   "Video 1 - Introduction": "परिचय",
+   "Video 2 - Why are Children so hooked to Screen?": "मुलांना स्क्रीनची इतकी ओढ का लागते?",
+   "Video 3 - How screen time affects your child's Brain?": "स्क्रीनचा मुलांच्या मेंदूवर काय परिणाम होतो?",
+   "Video 4 - S.M.A.R.T Method": "S.M.A.R.T. पद्धत",
+   "Video 5 - What to do when you take the phone Away without a Fight?": "भांडण न करता मोबाईल कसा काढून घ्यावा?",
+   "Video 6 - Family Digital Rule": "घरातले मोबाईलचे नियम",
+   "Video 7 - 20 Digital balance Rituals": "मोबाईलचा वापर मर्यादित ठेवणाऱ्या २० सवयी",
+   "Video 8 - Family Digital System": "संपूर्ण कुटुंबासाठी मोबाईलची शिस्त",
+   "Video 9 - AI Prompt Library": "AI ला विचारण्यासाठी तयार प्रश्नांचा संग्रह",
+   "Video 10 - 7 Days Smart Screen Challenge": "स्क्रीनच्या योग्य वापराचे ७ दिवसांचे आव्हान"
+  },
+  "Module 6: Confident Child Blueprint": {
+   "Video 1 - Introduction": "परिचय",
+   "Video 2 - What is a confident child blueprint": "आत्मविश्वास असलेले मूल कसे घडते?",
+   "Video 3 - B.R.A.V.E Method": "B.R.A.V.E. पद्धत",
+   "Video 4 - 20 Daily Confidence Rituals": "आत्मविश्वास वाढवणाऱ्या रोजच्या २० सवयी",
+   "Video 5 - Confidence Killers": "आत्मविश्वास कमी करणाऱ्या गोष्टी",
+   "Video 6 - 7 Days Confidence Booster Challenge": "आत्मविश्वास वाढवण्याचे ७ दिवसांचे आव्हान"
+  },
+  "Module 7: 21 Bonus Challenges": {
+   "Video 1 - 21 Days Introduction": "२१ दिवसांची ओळख",
+   "Day 1 - Gratitude Challenge": "दिवस १: कृतज्ञता व्यक्त करणे",
+   "Day 2 - Concious Breathing": "दिवस २: श्वासाकडे लक्ष देणे",
+   "Day 3 - Identify Your Triggers": "दिवस ३: आपल्याला राग कशामुळे येतो ते ओळखणे",
+   "Day 4 - Mindful Pause": "दिवस ४: बोलण्याआधी क्षणभर थांबणे",
+   "Day 5 - Desire Clarity": "दिवस ५: आपल्याला नेमके काय हवे ते ठरवणे",
+   "Day 6 - Active Listening": "दिवस ६: मन लावून ऐकणे",
+   "Day 7 - Connection Through Hug": "दिवस ७: मिठीतून जवळीक वाढवणे",
+   "Day 8 - Mindful Mealtime Ritual": "दिवस ८: मोबाईल दूर ठेवून एकत्र जेवणे",
+   "Day 9 - Visualization": "दिवस ९: हवे ते चित्र मनात पाहणे",
+   "Day 10 - 10 Minutes of Special Time": "दिवस १०: फक्त मुलासाठी १० मिनिटे",
+   "Day 11 - Focus on Positive": "दिवस ११: चांगल्या गोष्टींकडे लक्ष देणे",
+   "Day 12 - Notice the good in your child": "दिवस १२: मुलातील चांगले गुण पाहणे",
+   "Day 13 - Ownership": "दिवस १३: जबाबदारी स्वीकारणे",
+   "Day 14 - Change Your Language": "दिवस १४: बोलण्याची भाषा बदलणे",
+   "Day 15 - Writing": "दिवस १५: मनातले लिहून काढणे",
+   "Day 16 - Timer Technique": "दिवस १६: टायमरचा वापर करणे",
+   "Day 17 - Gratitude Sharing": "दिवस १७: एकमेकांचे आभार मानणे",
+   "Day 18 - Forgiveness Letter": "दिवस १८: माफीचे पत्र लिहिणे",
+   "Day 19 - Team Parenting and Assertive Communication": "दिवस १९: आई-बाबांनी एकमताने वागणे आणि स्पष्ट बोलणे",
+   "Day 20 - Choose Your Battles Wisely": "दिवस २०: कोणत्या गोष्टीवर वाद घालायचा ते ठरवणे",
+   "Day 21 - New Beginning": "दिवस २१: नवी सुरुवात"
+  },
+  "Module 8: Easy Stress Management": {
+   "Video 1 - Introduction": "परिचय",
+   "Video 2 - Happy Brain": "आनंदी मेंदू",
+   "Video 3 - Adverse Effects of Excessive Stress": "जास्त ताणाचे दुष्परिणाम",
+   "Video 4 - Exhaustion Syndrome": "सततचा थकवा",
+   "Video 5 - Primary and Secondary Experience": "मूळ अनुभव आणि त्यावरची आपली प्रतिक्रिया",
+   "Video 6 - Unhelpful Thought Patterns": "त्रास देणारे विचार ओळखणे",
+   "Video 7": "व्हिडिओ ७",
+   "Video 8": "व्हिडिओ ८",
+   "Video 9": "व्हिडिओ ९",
+   "Video 10": "व्हिडिओ १०",
+   "Video 11": "व्हिडिओ ११",
+   "Video 12": "व्हिडिओ १२",
+   "Video 13": "व्हिडिओ १३",
+   "Video 14": "व्हिडिओ १४",
+   "Video 15 - Connecting the dots": "सर्व मुद्दे एकत्र जोडून पाहणे"
+  }
+ }
+}

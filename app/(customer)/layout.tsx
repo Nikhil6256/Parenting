@@ -1,14 +1,9 @@
 import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
 import { redirect } from 'next/navigation';
-import CustomerLayoutClient from '@/components/layout/CustomerLayoutClient';
+import { authOptions } from '@/lib/auth';
+import UserBar from '@/components/dash/UserBar';
 
 export default async function CustomerLayout({ children }: { children: React.ReactNode }) {
-  const session = await getServerSession(authOptions);
-
-  if (!session) {
-    redirect('/login?callbackUrl=/my-courses');
-  }
-
-  return <CustomerLayoutClient>{children}</CustomerLayoutClient>;
+  if (!(await getServerSession(authOptions))) redirect('/login?callbackUrl=/my-courses');
+  return <div className="desk"><UserBar /><div className="wrap">{children}</div></div>;
 }

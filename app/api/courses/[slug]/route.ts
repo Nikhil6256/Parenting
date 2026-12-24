@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import dbConnect from '@/lib/mongoose';
 import Course from '@/models/Course';
+import { publicCourse } from '@/lib/course';
 import { formatBunnyVideoUrl } from '@/lib/utils';
 
 export async function GET(req: NextRequest, { params }: { params: { slug: string } }) {
@@ -22,11 +23,13 @@ export async function GET(req: NextRequest, { params }: { params: { slug: string
     if (!course) return NextResponse.json({ error: 'Course not found' }, { status: 404 });
 
     const session = await getServerSession(authOptions);
-    if ((course as any).status === 'draft' && (!session || session.user.role !== 'owner')) {
+    const isOwner = session?.user?.role === 'owner';
+    if ((course as any).status === 'draft' && !isOwner) {
       return NextResponse.json({ error: 'Course not found' }, { status: 404 });
     }
 
-    return NextResponse.json({ course: JSON.parse(JSON.stringify(course)) });
+    // Video and PDF links go to the admin only; buyers get them inside the course page.
+    return NextResponse.json({ course: JSON.parse(JSON.stringify(isOwner ? course : publicCourse(course))) });
   } catch {
     return NextResponse.json({ error: 'Failed to fetch course' }, { status: 500 });
   }

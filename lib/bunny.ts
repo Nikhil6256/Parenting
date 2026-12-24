@@ -1,3 +1,5 @@
+import crypto from 'crypto';
+
 /**
  * Bunny.net Video Stream & Storage API helper
  * Documentation: https://docs.bunny.net/reference/bunnynet-api-overview
@@ -175,4 +177,17 @@ export async function getBunnyEmbedUrl(videoId: string): Promise<string> {
     return `https://${BUNNY_CDN_HOSTNAME}/embed/${videoId}`;
   }
   return `https://iframe.mediadelivery.net/embed/${libId}/${videoId}`;
+}
+
+/**
+ * Adds a short-lived signature to a Bunny embed link, so a copied link stops working.
+ * Needs BUNNY_TOKEN_KEY and "Embed view token authentication" switched on in the Bunny library.
+ */
+export function signEmbedUrl(url: string, hours = 12): string {
+  const key = process.env.BUNNY_TOKEN_KEY;
+  const id = url.match(/mediadelivery\.net\/embed\/\d+\/([0-9a-f-]{36})/)?.[1];
+  if (!key || !id) return url;
+  const expires = Math.floor(Date.now() / 1000) + hours * 3600;
+  const token = crypto.createHash('sha256').update(key + id + expires).digest('hex');
+  return `${url.split('?')[0]}?token=${token}&expires=${expires}`;
 }

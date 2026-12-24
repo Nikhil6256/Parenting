@@ -41,6 +41,7 @@ export default withAuth(
   },
   {
     secret: process.env.NEXTAUTH_SECRET,
+    pages: { signIn: '/login' },
     callbacks: {
       authorized({ token, req }) {
         const { pathname } = req.nextUrl;

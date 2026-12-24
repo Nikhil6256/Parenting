@@ -1,4 +1,6 @@
 import nodemailer from 'nodemailer';
+import { formatPrice } from './utils';
+import { say } from './course';
 
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST || 'smtp.gmail.com',
@@ -10,63 +12,43 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-export async function sendContactEmail(data: {
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
-}) {
+// Names and messages are typed by visitors, so they must never be read as HTML.
+const esc = (t: string) => t.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const line = (t: string) => t.replace(/[\r\n"]+/g, ' ');
+
+const letter = (title: string, body: string, button?: [string, string]) => `
+  <div style="font-family:'Nirmala UI','Noto Sans Devanagari',sans-serif;max-width:600px;margin:0 auto;padding:32px;color:#2c0d17;font-size:17px;line-height:1.7">
+    <h1 style="color:#74102f;font-size:26px;line-height:1.35;margin:0 0 12px">${title}</h1>
+    ${body}
+    ${button ? `<p style="margin:28px 0"><a href="${button[1]}" style="display:inline-block;background:#ffb81f;color:#560a21;padding:14px 28px;border-radius:10px;text-decoration:none;font-weight:bold">${button[0]}</a></p>` : ''}
+    <p style="color:#6d4a55">रुपाली, Rise With Rupali</p>
+  </div>`;
+
+export async function sendContactEmail(data: { name: string; email: string; subject: string; message: string }) {
   if (!process.env.SMTP_USER || !process.env.SMTP_PASS) return;
 
   await transporter.sendMail({
-    from: `"${data.name}" <${process.env.SMTP_USER}>`,
+    from: `"${line(data.name)}" <${process.env.SMTP_USER}>`,
     to: process.env.OWNER_EMAIL,
     replyTo: data.email,
-    subject: `[Rise With Rupali] ${data.subject}`,
-    html: `
-      <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
-        <h2 style="color: #558e55;">New Contact Message</h2>
-        <p><strong>From:</strong> ${data.name} (${data.email})</p>
-        <p><strong>Subject:</strong> ${data.subject}</p>
-        <hr/>
-        <p>${data.message.replace(/\n/g, '<br/>')}</p>
-      </div>
-    `,
+    subject: `[वेबसाईट] ${line(data.subject)}`,
+    html: letter('वेबसाईटवरून नवीन संदेश', `<p><b>${esc(data.name)}</b> (${esc(data.email)})</p><p><b>${esc(data.subject)}</b></p><p>${esc(data.message).replace(/\n/g, '<br/>')}</p>`),
   });
 }
 
-export async function sendPurchaseConfirmation(data: {
-  to: string;
-  name: string;
-  courseName: string;
-  amount: number;
-}) {
+export async function sendPurchaseConfirmation(data: { to: string; name: string; courseName: string; amount: number }) {
   if (!process.env.SMTP_USER || !process.env.SMTP_PASS) return;
+  const course = say(data.courseName);
 
   await transporter.sendMail({
     from: `"Rise With Rupali" <${process.env.SMTP_USER}>`,
     to: data.to,
-    subject: `You're enrolled in ${data.courseName}! 🎉`,
-    html: `
-      <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; background: #f4f7f4; padding: 32px; border-radius: 12px;">
-        <h1 style="color: #558e55; font-size: 28px;">Congratulations, ${data.name}! 🌱</h1>
-        <p style="color: #4a5568; font-size: 16px;">You've successfully enrolled in <strong>${data.courseName}</strong>.</p>
-        <p style="color: #4a5568;">Amount paid: <strong>₹${data.amount}</strong></p>
-        <a href="${process.env.NEXTAUTH_URL}/my-courses" 
-           style="display: inline-block; background: #558e55; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; margin-top: 16px;">
-          Start Learning →
-        </a>
-        <p style="color: #718096; margin-top: 24px; font-size: 14px;">With love, Rupali 💚</p>
-      </div>
-    `,
+    subject: `तुमचा कोर्स सुरू झाला: ${line(course)}`,
+    html: letter(`नमस्कार, ${esc(data.name)}`, `<p>तुमचे पैसे मिळाले आणि <b>${esc(course)}</b> हा कोर्स सुरू झाला आहे.</p><p>भरलेली रक्कम: <b>${formatPrice(data.amount)}</b></p>`, ['कोर्स पाहा', `${process.env.NEXTAUTH_URL}/my-courses`]),
   });
 }
 
-export async function sendPasswordResetEmail(data: {
-  to: string;
-  name: string;
-  resetUrl: string;
-}) {
+export async function sendPasswordResetEmail(data: { to: string; name: string; resetUrl: string }) {
   if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
     throw new Error('SMTP credentials not configured. Please set SMTP_USER and SMTP_PASS in .env.local');
   }
@@ -74,21 +56,7 @@ export async function sendPasswordResetEmail(data: {
   await transporter.sendMail({
     from: `"Rise With Rupali" <${process.env.SMTP_USER}>`,
     to: data.to,
-    subject: 'Reset Your Password — Rise With Rupali',
-    html: `
-      <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; background: #f4f7f4; padding: 32px; border-radius: 12px;">
-        <h1 style="color: #558e55; font-size: 24px;">Reset Your Password 🔒</h1>
-        <p style="color: #4a5568; font-size: 16px;">Hi ${data.name},</p>
-        <p style="color: #4a5568;">We received a request to reset your password. Click the button below to set a new one. This link expires in <strong>1 hour</strong>.</p>
-        <a href="${data.resetUrl}"
-           style="display: inline-block; background: #558e55; color: white; padding: 14px 28px; border-radius: 8px; text-decoration: none; margin: 24px 0; font-weight: bold; font-size: 16px;">
-          Reset My Password →
-        </a>
-        <p style="color: #718096; font-size: 14px;">If you didn't request a password reset, you can safely ignore this email. Your password will not change.</p>
-        <p style="color: #718096; margin-top: 8px; font-size: 12px;">This link will expire in 1 hour for security.</p>
-        <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 24px 0;" />
-        <p style="color: #718096; font-size: 14px;">With love, Rupali 💚</p>
-      </div>
-    `,
+    subject: 'नवीन पासवर्ड ठेवा | Rise With Rupali',
+    html: letter(`नमस्कार, ${esc(data.name)}`, '<p>नवीन पासवर्ड ठेवण्यासाठी खालील बटणावर दाबा. ही लिंक <b>एक तास</b> चालेल.</p><p>तुम्ही ही विनंती केली नसेल, तर काहीही करू नका. तुमचा पासवर्ड बदलणार नाही.</p>', ['नवीन पासवर्ड ठेवा', data.resetUrl]),
   });
 }

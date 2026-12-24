@@ -1,73 +1,35 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import { Toaster } from 'react-hot-toast';
+import './site.css';
 import SessionWrapper from '@/components/SessionWrapper';
+import { Header, Footer } from '@/components/site/Chrome';
 
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
+const title = 'Rise With Rupali | मराठी पालकांसाठी पालकत्व मार्गदर्शन';
+const description = 'मुलांचा हट्ट, राग, मोबाईल आणि अभ्यास. रोजच्या अडचणी न ओरडता कशा सोडवायच्या, हे रुपाली मॅडमकडून सोप्या मराठीत शिका.';
 
 export const metadata: Metadata = {
-  title: {
-    default: 'Rise With Rupali — Parenting Coach & Online Courses',
-    template: '%s | Rise With Rupali',
-  },
-  description:
-    'Empowering parents with evidence-based strategies, heartful guidance, and transformative online courses. Join Rupali and raise confident, emotionally healthy children.',
-  keywords: ['parenting coach', 'online parenting courses', 'child development', 'Rise With Rupali', 'parenting tips'],
-  authors: [{ name: 'Rupali' }],
-  openGraph: {
-    title: 'Rise With Rupali — Parenting Coach & Online Courses',
-    description: 'Empowering parents with evidence-based strategies and transformative online courses.',
-    type: 'website',
-    locale: 'en_IN',
-    siteName: 'Rise With Rupali',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Rise With Rupali',
-    description: 'Parenting Coach & Online Courses',
-  },
+  metadataBase: new URL(process.env.NEXTAUTH_URL || 'https://risewithrupali.com'),
+  title: { default: title, template: '%s | Rise With Rupali' },
+  description,
+  authors: [{ name: 'Rupali Dabade' }],
+  openGraph: { title, description, type: 'website', locale: 'mr_IN', siteName: 'Rise With Rupali', images: ['/images/tutor/rupali-2.jpg'] },
+  twitter: { card: 'summary_large_image', title, description },
 };
+export const viewport = { themeColor: '#74102f' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="mr">
       <head>
-        {/* Preconnect to Google Fonts for faster DNS + TLS */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* Load fonts with display=swap to prevent blocking render */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
-        />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mukta:wght@400;500;700&display=swap" />
       </head>
-      <body suppressHydrationWarning>
+      <body>
         <SessionWrapper>
-          <Navbar />
-          <main className="min-h-screen">{children}</main>
+          <Header />
+          <main id="main">{children}</main>
           <Footer />
-          <Toaster
-            position="top-center"
-            toastOptions={{
-              duration: 4000,
-              style: {
-                background: '#ffffff',
-                color: '#761f3e',
-                borderRadius: '12px',
-                boxShadow: '0 8px 40px rgba(229,72,128,0.12)',
-                padding: '12px 16px',
-                fontSize: '14px',
-                fontWeight: '500',
-              },
-              success: {
-                iconTheme: { primary: '#e54880', secondary: '#fff' },
-              },
-              error: {
-                iconTheme: { primary: '#ef4444', secondary: '#fff' },
-              },
-            }}
-          />
         </SessionWrapper>
       </body>
     </html>
