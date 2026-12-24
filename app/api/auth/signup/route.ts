@@ -9,6 +9,12 @@ const signupSchema = z.object({
   password: z.string().min(6, 'Password must be at least 6 characters'),
 });
 
+/** Bots fill the hidden box, send within two seconds or skip the page, or use names like "ZFcpFalVghhKHf". */
+function looksAutomated(body: any): boolean {
+  const randomName = String(body?.name ?? '').split(/\s+/).some(w => (w.match(/[a-z][A-Z]/g) ?? []).length >= 2);
+  return !!body?.fax || !(Number(body?.ms) >= 2000) || randomName;
+}
+
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
@@ -19,6 +25,10 @@ export async function POST(req: NextRequest) {
         { error: result.error.issues[0].message },
         { status: 400 }
       );
+    }
+
+    if (looksAutomated(body)) {
+      return NextResponse.json({ error: 'खाते उघडता आले नाही. हे पान पुन्हा उघडा, तुमचे खरे नाव लिहा आणि परत प्रयत्न करा.' }, { status: 400 });
     }
 
     const { name, email, password } = result.data;
