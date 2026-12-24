@@ -8,6 +8,7 @@ import User from '@/models/User';
 import Course from '@/models/Course';
 import { mr } from '@/lib/content';
 import { courseProgress, say } from '@/lib/course';
+import { settlePending } from '@/lib/payments';
 
 export const metadata: Metadata = { title: 'माझे कोर्स' };
 export const dynamic = 'force-dynamic';
@@ -16,6 +17,7 @@ export default async function MyCoursesPage() {
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) redirect('/login');
   await dbConnect();
+  await settlePending(session.user.id);
   const user = await User.findById(session.user.id).lean() as any;
   const courses = await Course.find({ _id: { $in: user?.purchasedCourses || [] } }).lean() as any[];
   const watched = new Set<string>((user?.watchedLessons || []).map(String));

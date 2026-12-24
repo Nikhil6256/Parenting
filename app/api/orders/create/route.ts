@@ -5,6 +5,7 @@ import dbConnect from '@/lib/mongoose';
 import Course from '@/models/Course';
 import Order from '@/models/Order';
 import getRazorpay from '@/lib/razorpay';
+import { settlePending } from '@/lib/payments';
 
 export async function POST(req: NextRequest) {
   try {
@@ -31,7 +32,8 @@ export async function POST(req: NextRequest) {
       courseId: courseId,
       status: 'paid',
     });
-    if (existingOrder) {
+    // A parent whose page closed after paying must get the course, not a second bill.
+    if (existingOrder || (await settlePending(session.user.id, courseId))) {
       return NextResponse.json({ error: 'You already own this course' }, { status: 409 });
     }
 

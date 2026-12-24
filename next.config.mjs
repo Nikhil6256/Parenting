@@ -54,7 +54,7 @@ const nextConfig = {
               "font-src 'self' https://fonts.gstatic.com",
               // img-src: allow any HTTPS source (admin-managed content)
               "img-src 'self' data: blob: https:",
-              "connect-src 'self' https://accounts.google.com https://api.razorpay.com",
+              "connect-src 'self' https://accounts.google.com https://api.razorpay.com https://lumberjack.razorpay.com",
               "frame-src https://api.razorpay.com https://iframe.mediadelivery.net https://www.youtube.com https://player.vimeo.com",
               "frame-ancestors 'none'",
               "base-uri 'self'",
