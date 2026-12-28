@@ -31,7 +31,7 @@ export default async function CoursePlayerPage({ params, searchParams }: Props) 
 
   const p = courseProgress(course, new Set((user?.watchedLessons || []).map(String)), user?.lastLessons?.[params.courseId]);
   const media = Object.fromEntries(course.curriculum.flatMap((m: any) => m.lessons).map((l: any) => [String(l._id), {
-    src: l.videoUrl ? signEmbedUrl(formatBunnyVideoUrl(l.videoUrl)) : '', pdf: l.pdfUrl || '', note: l.description || '',
+    src: l.videoUrl ? signEmbedUrl(formatBunnyVideoUrl(l.videoUrl)) : '', pdf: l.pdf?.file ? `/api/chapter-pdf/${l.pdf.file}` : l.pdfUrl || '', note: l.description || '',
   }]));
   const first = searchParams.v && media[searchParams.v] ? searchParams.v : p.next?.id ?? '';
   return <Player courseId={params.courseId} title={say(course.title)} modules={p.modules} media={media} first={first} />;

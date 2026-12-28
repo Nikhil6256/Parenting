@@ -12,16 +12,23 @@ const no = (error: string, status = 400) => NextResponse.json({ error }, { statu
 async function target(req: NextRequest) {
   const session = await getServerSession(authOptions);
   if (session?.user?.role !== 'owner') return no('Forbidden', 403);
-  const q = new URL(req.url).searchParams, course = q.get('course') ?? '', chapter = q.get('chapter') ?? '';
-  if (!mongoose.isValidObjectId(course) || !mongoose.isValidObjectId(chapter)) return no('Bad request');
+  const q = new URL(req.url).searchParams, course = q.get('course') ?? '', chapter = q.get('chapter') ?? '', lesson = q.get('lesson');
+  if (!mongoose.isValidObjectId(course) || !mongoose.isValidObjectId(chapter) || (lesson !== null && !mongoose.isValidObjectId(lesson))) return no('Bad request');
   await dbConnect();
-  const where = { _id: course, 'curriculum._id': chapter };
-  const found = await Course.findOne(where, { 'curriculum.$': 1 }).lean() as any;
-  if (!found) return no('हा विषय सापडला नाही. कोर्स आधी जतन करा.', 404);
-  return { q, where, old: found.curriculum[0].pdf?.file as string | undefined };
+  const found = await Course.findById(course).lean() as any;
+  const m = found?.curriculum.find((x: any) => String(x._id) === chapter);
+  if (!m) return no('हा विषय सापडला नाही. कोर्स आधी जतन करा.', 404);
+  const l = lesson && m.lessons.find((x: any) => String(x._id) === lesson);
+  if (lesson && !l) return no('हा व्हिडिओ सापडला नाही. कोर्स आधी जतन करा.', 404);
+  const at = `curriculum.$[m].${lesson ? 'lessons.$[l].' : ''}pdf`;
+  const id = (s: string) => new mongoose.Types.ObjectId(s);
+  const set = (pdf?: { file: string; name: string }) => Course.updateOne({ _id: course }, pdf ? { $set: { [at]: pdf } } : { $unset: { [at]: 1 } },
+    { arrayFilters: [{ 'm._id': id(chapter) }, ...(lesson ? [{ 'l._id': id(lesson) }] : [])] });
+  return { q, set, old: (l || m).pdf?.file as string | undefined };
 }
 
-// POST ?course&chapter&file=<uuid>&n=<part>&of=<parts>&name=<file name>, body = that part of the PDF.
+// Without &lesson the PDF belongs to the chapter, with it to that video.
+// POST ?course&chapter[&lesson]&file=<uuid>&n=<part>&of=<parts>&name=<file name>, body = that part of the PDF.
 export async function POST(req: NextRequest) {
   try {
     const t = await target(req);
@@ -37,7 +44,7 @@ export async function POST(req: NextRequest) {
 
     if (await PdfPart.countDocuments({ file, n: { $lt: of } }) !== of) return no('PDF पूर्ण पोहोचली नाही. पुन्हा प्रयत्न करा.');
     const pdf = { file, name: (t.q.get('name') || 'PDF').slice(0, 200) };
-    await Course.updateOne(t.where, { $set: { 'curriculum.$.pdf': pdf } });
+    await t.set(pdf);
     if (t.old) await PdfPart.deleteMany({ file: t.old });
     return NextResponse.json({ pdf });
   } catch (e) { console.error('chapter-pdf upload', e); return no('PDF जोडता आली नाही. पुन्हा प्रयत्न करा.', 500); }
@@ -47,7 +54,7 @@ export async function DELETE(req: NextRequest) {
   try {
     const t = await target(req);
     if (t instanceof NextResponse) return t;
-    await Course.updateOne(t.where, { $unset: { 'curriculum.$.pdf': 1 } });
+    await t.set();
     if (t.old) await PdfPart.deleteMany({ file: t.old });
     return NextResponse.json({ ok: true });
   } catch (e) { console.error('chapter-pdf delete', e); return no('PDF काढता आली नाही. पुन्हा प्रयत्न करा.', 500); }

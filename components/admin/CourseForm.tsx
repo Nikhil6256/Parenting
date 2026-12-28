@@ -11,7 +11,7 @@ const kinds: Record<string, string> = {
   'Parenting Basics': 'पालकत्वाची ओळख', 'Child Development': 'मुलांचा विकास', Discipline: 'शिस्त', 'Emotional Intelligence': 'भावना समजून घेणे',
   'Teen Parenting': 'किशोरवयीन मुले', 'Special Needs': 'विशेष गरजा असलेली मुले', 'Self Care for Parents': 'पालकांची स्वतःची काळजी', Other: 'इतर',
 };
-interface Lesson { _id?: string; title: string; videoUrl: string; duration: number; isFree: boolean; description: string }
+interface Lesson { _id?: string; title: string; videoUrl: string; duration: number; isFree: boolean; description: string; pdf?: Pdf }
 interface Values { title: string; shortDescription: string; description: string; price: number; discountPrice: number | ''; category: string; status: string; curriculum: { _id?: string; moduleTitle: string; about?: string; pdf?: { file: string; name: string } | null; pdfOpen?: boolean; lessons: Lesson[] }[] }
 const blank = (): Lesson => ({ title: '', videoUrl: '', duration: 0, isFree: false, description: '' });
 
@@ -78,7 +78,8 @@ function Module({ i, saved: chapter, courseId, setValue, control, register, remo
           <div className="les" key={l.key}><b>{mr(j + 1)}</b>
             <input aria-label={`व्हिडिओ ${mr(j + 1)} चे नाव`} title={lessonName(saved, l.title)} placeholder="व्हिडिओचे नाव" aria-invalid={e?.lessons?.[j]?.title ? true : undefined} {...register(`curriculum.${i}.lessons.${j}.title`, { required: true })} />
             <input aria-label={`व्हिडिओ ${mr(j + 1)} ची लिंक`} placeholder="Bunny व्हिडिओची लिंक" {...register(`curriculum.${i}.lessons.${j}.videoUrl`)} />
-            <span className="acts"><button className="del" type="button" aria-label={`व्हिडिओ ${mr(j + 1)} काढा`} onClick={() => confirm('हा व्हिडिओ कोर्समधून काढायचा का?') && les.remove(j)}>काढा</button></span></div>
+            <span className="acts"><button className="del" type="button" aria-label={`व्हिडिओ ${mr(j + 1)} काढा`} onClick={() => confirm('हा व्हिडिओ कोर्समधून काढायचा का?') && les.remove(j)}>काढा</button></span>
+            <LessonPdf id={`p${i}-${j}`} courseId={courseId} chapterId={chapter._id} lessonId={l._id} first={l.pdf} keep={pdf => setValue(`curriculum.${i}.lessons.${j}.pdf`, pdf)} /></div>
         ))}
         <div className="acts"><button type="button" onClick={() => les.append(blank())}>नवीन व्हिडिओ जोडा</button><button className="del" type="button" onClick={() => confirm(`हा विषय आणि त्यातील ${mr(n)} व्हिडिओ कोर्समधून काढायचे का?`) && remove()}>हा विषय काढा</button></div>
       </div>
@@ -89,13 +90,19 @@ function Module({ i, saved: chapter, courseId, setValue, control, register, remo
 type Pdf = { file: string; name: string } | null;
 const PART = 3 * 1024 * 1024;
 
+function LessonPdf({ keep, ...rest }: { id: string; courseId?: string; chapterId?: string; lessonId?: string; first?: Pdf; keep: (p: Pdf) => void }) {
+  const [name, setName] = useState(rest.first?.name);
+  return <details className="lpdf"><summary>{name ? `PDF: ${name}` : 'PDF जोडा'}</summary><ChapterPdf {...rest} what="व्हिडिओ" keep={p => { setName(p?.name); keep(p); }} /></details>;
+}
+
 /** The PDF is saved as soon as it is chosen; it does not wait for the save button. */
-function ChapterPdf({ id, courseId, chapterId, first, keep }: { id: string; courseId?: string; chapterId?: string; first?: Pdf; keep: (p: Pdf) => void }) {
+function ChapterPdf({ id, what = 'विषय', courseId, chapterId, lessonId, first, keep }: { id: string; what?: 'विषय' | 'व्हिडिओ'; courseId?: string; chapterId?: string; lessonId?: string; first?: Pdf; keep: (p: Pdf) => void }) {
   const [pdf, setPdf] = useState<Pdf>(first ?? null);
   const [msg, setMsg] = useState({ kind: '', text: '' });
   const [busy, setBusy] = useState(false);
-  if (!courseId || !chapterId) return <><b className="lab">विषयाची PDF</b><p>हा विषय आधी जतन करा. मग येथे PDF जोडता येईल.</p></>;
-  const at = `/api/admin/chapter-pdf?course=${courseId}&chapter=${chapterId}`;
+  const video = what === 'व्हिडिओ', label = video ? 'व्हिडिओची PDF' : 'विषयाची PDF';
+  if (!courseId || !chapterId || (video && !lessonId)) return <><b className="lab">{label}</b><p>हा {what} आधी जतन करा. मग येथे PDF जोडता येईल.</p></>;
+  const at = `/api/admin/chapter-pdf?course=${courseId}&chapter=${chapterId}${lessonId ? `&lesson=${lessonId}` : ''}`;
   const done = (p: Pdf, text: string) => { setPdf(p); keep(p); setMsg({ kind: 'good', text }); };
   const call = async (url: string, o: RequestInit) => {
     const r = await fetch(url, o), d = await r.json().catch(() => ({}));
@@ -119,7 +126,7 @@ function ChapterPdf({ id, courseId, chapterId, first, keep }: { id: string; cour
     done(d.pdf, 'PDF जोडली.');
   });
   return (
-    <><label htmlFor={id}>विषयाची PDF</label>
+    <><label htmlFor={id}>{label}</label>
       {pdf && <p className="acts"><a href={`/api/chapter-pdf/${pdf.file}`} target="_blank" rel="noopener noreferrer">{pdf.name}</a><button className="del" type="button" disabled={busy} onClick={() => confirm('ही PDF कायमची काढायची का?') && run(async () => { await call(at, { method: 'DELETE' }); done(null, 'PDF काढली.'); })}>PDF काढा</button></p>}
       <input id={id} type="file" accept="application/pdf,.pdf" disabled={busy} onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; if (f) add(f); }} />
       <p className={`msg ${msg.kind}`} role="status">{msg.text || (pdf ? 'नवीन फाईल निवडली, तर जुन्या PDF च्या जागी ती येईल.' : 'PDF निवडली, की ती लगेच जोडली जाते. कमाल २५ MB.')}</p></>

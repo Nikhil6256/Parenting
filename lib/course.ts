@@ -33,7 +33,7 @@ export function publicCourse(course: any) {
     ...course,
     curriculum: (course.curriculum || []).map((m: any) => ({
       ...m,
-      lessons: (m.lessons || []).map(({ videoUrl, pdfUrl, ...rest }: any) => rest),
+      lessons: (m.lessons || []).map(({ videoUrl, pdfUrl, pdf, ...rest }: any) => rest),
     })),
   };
 }

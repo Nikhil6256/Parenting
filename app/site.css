@@ -273,7 +273,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--kunku);flex:none}
 .edit .save{position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:#fff;border-top:1px solid var(--line);padding:14px 0;margin-top:32px}.edit .save .btn{margin:0;width:auto}.edit .save .msg{margin:0;min-height:0}
 .mod{border-bottom:1px solid var(--line)}.mod summary{font-size:19px}.mod summary small{margin-left:auto;color:var(--soft);font-weight:500}
 .mod .in{padding:0 0 24px}.les{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1.3fr) auto;gap:8px 12px;align-items:center;padding:8px 0}.les b{color:var(--soft);font-weight:500}
-.les input{min-height:46px;font-size:17px}
+.les input{min-height:46px;font-size:17px}.les .lpdf{grid-column:2/-1}.mod .lpdf summary{font-size:16px}
 
 @media(max-width:1020px){
   .learn-page{grid-template-columns:minmax(0,1fr)}

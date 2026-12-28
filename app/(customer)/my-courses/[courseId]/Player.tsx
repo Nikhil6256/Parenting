@@ -56,7 +56,7 @@ export default function Player({ courseId, title, modules, media, first }: Props
         {done && <p className="msg good">हा व्हिडिओ तुम्ही पाहिला आहे. <button className="more" type="button" onClick={() => mark(id, false)}>ही नोंद काढा</button></p>}
         <p className="msg bad" role="status">{problem}</p>
         {clip?.note && <p className="note">{clip.note}</p>}
-        {clip?.pdf && <a className="more" href={clip.pdf} target="_blank" rel="noopener noreferrer">या व्हिडिओची PDF उघडा</a>}
+        {clip?.pdf && <a className="btn line" href={clip.pdf} target="_blank" rel="noopener noreferrer">या व्हिडिओची PDF उघडा</a>}
         {(modules[now.mi].about || modules[now.mi].pdf) && <section className="chap"><h2>{modules[now.mi].title}: या विषयाबद्दल</h2>
           {modules[now.mi].about && <p>{modules[now.mi].about}</p>}
           {modules[now.mi].pdf && <a className="btn line" href={modules[now.mi].pdf} target="_blank" rel="noopener noreferrer">या विषयाची PDF उघडा</a>}</section>}

@@ -6,6 +6,7 @@ export interface ILesson {
   duration?: number;
   isFree: boolean;
   pdfUrl?: string;
+  pdf?: { file: string; name: string };
   description?: string;
 }
 
@@ -38,19 +39,22 @@ export interface ICourse extends Document {
   updatedAt: Date;
 }
 
+const PdfSchema = new Schema({ file: { type: String, required: true }, name: { type: String, required: true } }, { _id: false });
+
 const LessonSchema = new Schema<ILesson>({
   title: { type: String, required: true },
   videoUrl: { type: String },
   duration: { type: Number, default: 0 },
   isFree: { type: Boolean, default: false },
   pdfUrl: { type: String },
+  pdf: { type: PdfSchema },
   description: { type: String },
 });
 
 const ModuleSchema = new Schema<IModule>({
   moduleTitle: { type: String, required: true },
   about: { type: String, trim: true },
-  pdf: { type: new Schema({ file: { type: String, required: true }, name: { type: String, required: true } }, { _id: false }) },
+  pdf: { type: PdfSchema },
   pdfOpen: { type: Boolean },
   lessons: [LessonSchema],
 });

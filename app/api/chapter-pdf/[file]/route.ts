@@ -6,14 +6,15 @@ import Course from '@/models/Course';
 import User from '@/models/User';
 import PdfPart from '@/models/PdfPart';
 
-/** Opens a chapter PDF: for everyone if the admin chose so, otherwise only for buyers and the admin. */
+/** Opens the PDF of a chapter or a video. Only buyers and the admin may, unless the admin opened a chapter PDF to everyone. */
 export async function GET(_req: NextRequest, { params }: { params: { file: string } }) {
   await dbConnect();
-  const course = await Course.findOne({ 'curriculum.pdf.file': params.file }, { status: 1, curriculum: { $elemMatch: { 'pdf.file': params.file } } }).lean() as any;
+  const course = await Course.findOne({ $or: [{ 'curriculum.pdf.file': params.file }, { 'curriculum.lessons.pdf.file': params.file }] }).lean() as any;
   if (!course) return new NextResponse('PDF सापडली नाही.', { status: 404 });
-  const chapter = course.curriculum[0];
+  const chapter = course.curriculum.find((m: any) => m.pdf?.file === params.file);
+  const pdf = chapter?.pdf ?? course.curriculum.flatMap((m: any) => m.lessons).find((l: any) => l.pdf?.file === params.file).pdf;
 
-  if (!(chapter.pdfOpen && course.status === 'published')) {
+  if (!(chapter?.pdfOpen && course.status === 'published')) {
     const user = (await getServerSession(authOptions))?.user;
     const may = user?.role === 'owner' || (user?.id && await User.exists({ _id: user.id, purchasedCourses: course._id }));
     if (!may) return new NextResponse('ही PDF फक्त कोर्स घेतलेल्या पालकांसाठी आहे.', { status: 403 });
@@ -27,6 +28,6 @@ export async function GET(_req: NextRequest, { params }: { params: { file: strin
   });
   return new NextResponse(body, { headers: {
     'Content-Type': 'application/pdf', 'Cache-Control': 'private, no-store',
-    'Content-Disposition': `inline; filename="chapter.pdf"; filename*=UTF-8''${encodeURIComponent(chapter.pdf.name)}`,
+    'Content-Disposition': `inline; filename="chapter.pdf"; filename*=UTF-8''${encodeURIComponent(pdf.name)}`,
   } });
 }
