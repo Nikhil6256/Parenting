@@ -9,6 +9,7 @@ import Course from '@/models/Course';
 import { mr } from '@/lib/content';
 import { courseProgress, say } from '@/lib/course';
 import { settlePending } from '@/lib/payments';
+import PdfList from '@/components/site/PdfList';
 
 export const metadata: Metadata = { title: 'माझे कोर्स' };
 export const dynamic = 'force-dynamic';
@@ -45,7 +46,9 @@ export default async function MyCoursesPage() {
             <section className="steps"><h2>कोर्सचे विषय</h2><ol>{p.modules.map((m, k) => {
               const d = m.lessons.filter(l => l.done).length, n = m.lessons.length;
               const to = m.lessons.find(l => !l.done) ?? m.lessons[0];
-              return <li key={k}><Link className={n && d === n ? 'full' : ''} href={to ? `${base}?v=${to.id}` : base}><b>{m.title}</b><progress value={d} max={n || 1} aria-hidden="true" /><small>{n && d === n ? 'पूर्ण झाले' : d ? `${mr(n)} पैकी ${mr(d)}` : `${mr(n)} व्हिडिओ`}</small></Link></li>;
+              return <li key={k}><Link className={n && d === n ? 'full' : ''} href={to ? `${base}?v=${to.id}` : base}>{/* eslint-disable-next-line @next/next/no-img-element */}
+                {m.img && <img src={m.img} alt="" loading="lazy" width={800} height={450} />}<b>{m.title}</b><progress value={d} max={n || 1} aria-hidden="true" /><small>{n && d === n ? 'पूर्ण झाले' : d ? `${mr(n)} पैकी ${mr(d)}` : `${mr(n)} व्हिडिओ`}</small></Link>
+                {!!m.pdfs.length && <PdfList pdfs={m.pdfs} />}</li>;
             })}</ol></section>
           </div>
         );

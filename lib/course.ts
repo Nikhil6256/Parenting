@@ -38,14 +38,18 @@ export function publicCourse(course: any) {
   };
 }
 
-export interface LessonView { id: string; title: string; time: string; done: boolean }
-export interface ModuleView { title: string; about: string; pdf: string; lessons: LessonView[] }
+export interface LessonView { id: string; title: string; time: string; done: boolean; pdf: string }
+export interface PdfView { name: string; url: string }
+export interface ModuleView { title: string; about: string; img: string; pdfs: PdfView[]; lessons: LessonView[] }
+
+const pdfView = (p?: { file: string; name: string }): PdfView[] => (p?.file ? [{ name: p.name.replace(/\.pdf$/i, ''), url: `/api/chapter-pdf/${p.file}` }] : []);
 
 export function courseProgress(course: any, watched: Set<string>, lastId?: string) {
   const modules: ModuleView[] = (course.curriculum || []).map((m: any) => ({
-    title: moduleName(m.moduleTitle), about: chapterInfo(m).about, pdf: chapterInfo(m).pdf,
+    title: moduleName(m.moduleTitle), about: chapterInfo(m).about, img: chapterInfo(m).img,
+    pdfs: [m.pdf, ...(m.lessons || []).map((l: any) => l.pdf)].flatMap(pdfView),
     lessons: (m.lessons || []).map((l: any) => ({
-      id: String(l._id), title: lessonName(m.moduleTitle, l.title), time: lessonTime(l), done: watched.has(String(l._id)),
+      id: String(l._id), title: lessonName(m.moduleTitle, l.title), time: lessonTime(l), done: watched.has(String(l._id)), pdf: pdfView(l.pdf)[0]?.url ?? '',
     })),
   }));
   const all = modules.flatMap(m => m.lessons.map(l => ({ ...l, module: m.title })));

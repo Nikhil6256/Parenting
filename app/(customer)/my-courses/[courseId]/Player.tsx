@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { ModuleView } from '@/lib/course';
 import { mr } from '@/lib/content';
+import PdfList from '@/components/site/PdfList';
 import { api } from '@/components/site/Form';
 
 interface Props { courseId: string; title: string; modules: ModuleView[]; media: Record<string, { src: string; pdf: string; note: string }>; first: string }
@@ -57,9 +58,11 @@ export default function Player({ courseId, title, modules, media, first }: Props
         <p className="msg bad" role="status">{problem}</p>
         {clip?.note && <p className="note">{clip.note}</p>}
         {clip?.pdf && <a className="btn line" href={clip.pdf} target="_blank" rel="noopener noreferrer">या व्हिडिओची PDF उघडा</a>}
-        {(modules[now.mi].about || modules[now.mi].pdf) && <section className="chap"><h2>{modules[now.mi].title}: या विषयाबद्दल</h2>
+        {(modules[now.mi].about || modules[now.mi].img || !!modules[now.mi].pdfs.length) && <section className="chap"><h2>{modules[now.mi].title}: या विषयाबद्दल</h2>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {modules[now.mi].img && <img src={modules[now.mi].img} alt="" width={800} height={450} />}
           {modules[now.mi].about && <p>{modules[now.mi].about}</p>}
-          {modules[now.mi].pdf && <a className="btn line" href={modules[now.mi].pdf} target="_blank" rel="noopener noreferrer">या विषयाची PDF उघडा</a>}</section>}
+          {!!modules[now.mi].pdfs.length && <><h3>या विषयाच्या PDF</h3><PdfList pdfs={modules[now.mi].pdfs} /></>}</section>}
       </div>
       <nav className="list-side" aria-label="कोर्समधील व्हिडिओ">
         <h2>{title}</h2>
@@ -67,7 +70,7 @@ export default function Player({ courseId, title, modules, media, first }: Props
         {modules.map((m, i) => (
           <details key={i} open={openTopic === i} onToggle={e => { const o = e.currentTarget.open; setOpenTopic(t => (o ? i : t === i ? -1 : t)); }}>
             <summary>{m.title}<small>{mr(m.lessons.filter(l => seen.has(l.id)).length)}/{mr(m.lessons.length)}</small></summary>
-            <ol>{m.lessons.map(l => <li key={l.id}><button type="button" className={seen.has(l.id) ? 'seen' : ''} aria-current={l.id === id ? 'true' : undefined} onClick={() => go({ ...l, mi: i })}><i aria-hidden="true" /><span>{l.title}{seen.has(l.id) && <span className="sr-only"> (पाहिला)</span>}</span><small>{l.time}</small></button></li>)}</ol>
+            <ol>{m.lessons.map(l => <li key={l.id}><button type="button" className={seen.has(l.id) ? 'seen' : ''} aria-current={l.id === id ? 'true' : undefined} onClick={() => go({ ...l, mi: i })}><i aria-hidden="true" /><span>{l.title}{seen.has(l.id) && <span className="sr-only"> (पाहिला)</span>}{l.pdf && <em>PDF</em>}</span><small>{l.time}</small></button></li>)}</ol>
           </details>
         ))}
       </nav>
