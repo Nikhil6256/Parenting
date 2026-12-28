@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { useFieldArray, useForm, type Control, type UseFormRegister } from 'react-hook-form';
+import { useFieldArray, useForm, type Control, type UseFormRegister, type UseFormSetValue } from 'react-hook-form';
 import { api } from '@/components/site/Form';
 import { mr } from '@/lib/content';
 import { lessonName, moduleName } from '@/lib/course';
@@ -12,11 +12,11 @@ const kinds: Record<string, string> = {
   'Teen Parenting': 'किशोरवयीन मुले', 'Special Needs': 'विशेष गरजा असलेली मुले', 'Self Care for Parents': 'पालकांची स्वतःची काळजी', Other: 'इतर',
 };
 interface Lesson { _id?: string; title: string; videoUrl: string; duration: number; isFree: boolean; description: string }
-interface Values { title: string; shortDescription: string; description: string; price: number; discountPrice: number | ''; category: string; status: string; curriculum: { _id?: string; moduleTitle: string; lessons: Lesson[] }[] }
+interface Values { title: string; shortDescription: string; description: string; price: number; discountPrice: number | ''; category: string; status: string; curriculum: { _id?: string; moduleTitle: string; about?: string; pdf?: { file: string; name: string } | null; pdfOpen?: boolean; lessons: Lesson[] }[] }
 const blank = (): Lesson => ({ title: '', videoUrl: '', duration: 0, isFree: false, description: '' });
 
 export default function CourseForm({ course }: { course?: any }) {
-  const { register, control, handleSubmit, formState: { errors } } = useForm<Values>({
+  const { register, control, setValue, handleSubmit, formState: { errors } } = useForm<Values>({
     defaultValues: {
       title: course?.title ?? '', shortDescription: course?.shortDescription ?? '', description: course?.description ?? '',
       price: course?.price ?? 0, discountPrice: course?.discountPrice ?? '', category: course?.category ?? 'Parenting Basics', status: course?.status ?? 'draft',
@@ -54,7 +54,7 @@ export default function CourseForm({ course }: { course?: any }) {
         </div>
       </fieldset>
       <fieldset><h2>विषय आणि व्हिडिओ</h2><p>विषयावर दाबा आणि Bunny मधील व्हिडिओची लिंक जोडा.</p>
-        {mods.fields.map((m, i) => <Module key={m.key} i={i} saved={m.moduleTitle} control={control} register={register} remove={() => mods.remove(i)} errors={errors} />)}
+        {mods.fields.map((m, i) => <Module key={m.key} i={i} saved={m} courseId={course?._id} setValue={setValue} control={control} register={register} remove={() => mods.remove(i)} errors={errors} />)}
         <div className="acts"><button type="button" onClick={() => mods.append({ moduleTitle: '', lessons: [blank()] })}>नवीन विषय जोडा</button></div>
       </fieldset>
       <div className="save"><button className="btn" type="submit" disabled={busy}>जतन करा</button><Link className="more" href="/admin/courses">जतन न करता परत जा</Link><p className={`msg ${msg.kind}`} role="status">{msg.text}</p></div>
@@ -62,14 +62,18 @@ export default function CourseForm({ course }: { course?: any }) {
   );
 }
 
-function Module({ i, saved, control, register, remove, errors }: { i: number; saved: string; control: Control<Values>; register: UseFormRegister<Values>; remove: () => void; errors: any }) {
+function Module({ i, saved: chapter, courseId, setValue, control, register, remove, errors }: { i: number; saved: Values['curriculum'][number]; courseId?: string; setValue: UseFormSetValue<Values>; control: Control<Values>; register: UseFormRegister<Values>; remove: () => void; errors: any }) {
   const les = useFieldArray({ control, name: `curriculum.${i}.lessons`, keyName: 'key' });
-  const e = errors.curriculum?.[i], n = les.fields.length;
+  const saved = chapter.moduleTitle, e = errors.curriculum?.[i], n = les.fields.length;
   return (
     <details className="mod" open={!saved || undefined}>
       <summary>{mr(i + 1)}. {moduleName(saved) || 'नवीन विषय'}<small>{mr(n)} व्हिडिओ</small></summary>
       <div className="in">
         <label htmlFor={`m${i}`}>विषयाचे नाव</label><input id={`m${i}`} aria-invalid={e?.moduleTitle ? true : undefined} {...register(`curriculum.${i}.moduleTitle`, { required: true })} />
+        <label htmlFor={`a${i}`}>विषयाची माहिती</label><textarea id={`a${i}`} rows={5} placeholder="हा विषय कशाबद्दल आहे, ते पालकांसाठी लिहा" {...register(`curriculum.${i}.about`)} />
+        <ChapterPdf id={`p${i}`} courseId={courseId} chapterId={chapter._id} first={chapter.pdf} keep={pdf => setValue(`curriculum.${i}.pdf`, pdf)} />
+        <label className="tick"><input type="checkbox" {...register(`curriculum.${i}.pdfOpen`)} /> कोर्स न घेतलेल्या पालकांनाही ही PDF दाखवा</label>
+        <h3>व्हिडिओ</h3>
         {les.fields.map((l, j) => (
           <div className="les" key={l.key}><b>{mr(j + 1)}</b>
             <input aria-label={`व्हिडिओ ${mr(j + 1)} चे नाव`} title={lessonName(saved, l.title)} placeholder="व्हिडिओचे नाव" aria-invalid={e?.lessons?.[j]?.title ? true : undefined} {...register(`curriculum.${i}.lessons.${j}.title`, { required: true })} />
@@ -79,5 +83,45 @@ function Module({ i, saved, control, register, remove, errors }: { i: number; sa
         <div className="acts"><button type="button" onClick={() => les.append(blank())}>नवीन व्हिडिओ जोडा</button><button className="del" type="button" onClick={() => confirm(`हा विषय आणि त्यातील ${mr(n)} व्हिडिओ कोर्समधून काढायचे का?`) && remove()}>हा विषय काढा</button></div>
       </div>
     </details>
+  );
+}
+
+type Pdf = { file: string; name: string } | null;
+const PART = 3 * 1024 * 1024;
+
+/** The PDF is saved as soon as it is chosen; it does not wait for the save button. */
+function ChapterPdf({ id, courseId, chapterId, first, keep }: { id: string; courseId?: string; chapterId?: string; first?: Pdf; keep: (p: Pdf) => void }) {
+  const [pdf, setPdf] = useState<Pdf>(first ?? null);
+  const [msg, setMsg] = useState({ kind: '', text: '' });
+  const [busy, setBusy] = useState(false);
+  if (!courseId || !chapterId) return <><b className="lab">विषयाची PDF</b><p>हा विषय आधी जतन करा. मग येथे PDF जोडता येईल.</p></>;
+  const at = `/api/admin/chapter-pdf?course=${courseId}&chapter=${chapterId}`;
+  const done = (p: Pdf, text: string) => { setPdf(p); keep(p); setMsg({ kind: 'good', text }); };
+  const call = async (url: string, o: RequestInit) => {
+    const r = await fetch(url, o), d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(/[\u0900-\u097f]/.test(d.error) ? d.error : 'PDF जोडता आली नाही. पुन्हा प्रयत्न करा.');
+    return d;
+  };
+  const run = async (work: () => Promise<void>) => {
+    setBusy(true);
+    try { await work(); } catch (e: any) { setMsg({ kind: 'bad', text: e instanceof TypeError ? 'इंटरनेट सुरू आहे का, ते तपासा आणि पुन्हा प्रयत्न करा.' : e.message }); }
+    setBusy(false);
+  };
+  const add = (f: File) => run(async () => {
+    if (f.size > 25 * 1024 * 1024) throw new Error('PDF २५ MB पेक्षा लहान हवी.');
+    if (!f.size) throw new Error('ही फाईल रिकामी आहे.');
+    const file = crypto.randomUUID(), of = Math.ceil(f.size / PART);
+    let d: any;
+    for (let n = 0; n < of; n++) {
+      setMsg({ kind: '', text: `PDF जोडत आहे… ${mr(Math.round(n / of * 100))}%` });
+      d = await call(`${at}&file=${file}&n=${n}&of=${of}&name=${encodeURIComponent(f.name)}`, { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: f.slice(n * PART, (n + 1) * PART) });
+    }
+    done(d.pdf, 'PDF जोडली.');
+  });
+  return (
+    <><label htmlFor={id}>विषयाची PDF</label>
+      {pdf && <p className="acts"><a href={`/api/chapter-pdf/${pdf.file}`} target="_blank" rel="noopener noreferrer">{pdf.name}</a><button className="del" type="button" disabled={busy} onClick={() => confirm('ही PDF कायमची काढायची का?') && run(async () => { await call(at, { method: 'DELETE' }); done(null, 'PDF काढली.'); })}>PDF काढा</button></p>}
+      <input id={id} type="file" accept="application/pdf,.pdf" disabled={busy} onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; if (f) add(f); }} />
+      <p className={`msg ${msg.kind}`} role="status">{msg.text || (pdf ? 'नवीन फाईल निवडली, तर जुन्या PDF च्या जागी ती येईल.' : 'PDF निवडली, की ती लगेच जोडली जाते. कमाल २५ MB.')}</p></>
   );
 }

@@ -1,0 +1,32 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/lib/auth';
+import dbConnect from '@/lib/mongoose';
+import Course from '@/models/Course';
+import User from '@/models/User';
+import PdfPart from '@/models/PdfPart';
+
+/** Opens a chapter PDF: for everyone if the admin chose so, otherwise only for buyers and the admin. */
+export async function GET(_req: NextRequest, { params }: { params: { file: string } }) {
+  await dbConnect();
+  const course = await Course.findOne({ 'curriculum.pdf.file': params.file }, { status: 1, curriculum: { $elemMatch: { 'pdf.file': params.file } } }).lean() as any;
+  if (!course) return new NextResponse('PDF सापडली नाही.', { status: 404 });
+  const chapter = course.curriculum[0];
+
+  if (!(chapter.pdfOpen && course.status === 'published')) {
+    const user = (await getServerSession(authOptions))?.user;
+    const may = user?.role === 'owner' || (user?.id && await User.exists({ _id: user.id, purchasedCourses: course._id }));
+    if (!may) return new NextResponse('ही PDF फक्त कोर्स घेतलेल्या पालकांसाठी आहे.', { status: 403 });
+  }
+
+  const parts = PdfPart.find({ file: params.file }).sort({ n: 1 }).lean().cursor();
+  // Sent as a stream, because one whole reply may not be larger than 4.5 MB on the host.
+  const body = new ReadableStream({
+    async pull(c) { const p = await parts.next() as any; if (p) c.enqueue(new Uint8Array(p.data.buffer ?? p.data)); else c.close(); },
+    cancel() { return parts.close(); },
+  });
+  return new NextResponse(body, { headers: {
+    'Content-Type': 'application/pdf', 'Cache-Control': 'private, no-store',
+    'Content-Disposition': `inline; filename="chapter.pdf"; filename*=UTF-8''${encodeURIComponent(chapter.pdf.name)}`,
+  } });
+}

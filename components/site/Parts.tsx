@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { site, mr, modules, type Block } from '@/lib/content';
+import { site, mr, modules, chapterImage, type Block } from '@/lib/content';
 import { formatPrice } from '@/lib/utils';
 
 export function Talk() {
@@ -19,7 +19,10 @@ export function Price({ price, discountPrice }: { price: number; discountPrice?:
 }
 
 export const Topics = () => (
-  <ul className="mods">{modules.map(m => <li key={m.title}><h3>{m.title}</h3><p>{m.short}</p><small>{mr(m.lessons.length)} व्हिडिओ</small></li>)}</ul>
+  <ul className="mods">{modules.map((m, i) => (
+    // eslint-disable-next-line @next/next/no-img-element
+    <li key={m.title}><Link href={`/courses/silver-package#vishay-${i + 1}`}><h3><img src={chapterImage(i)} alt={m.title} loading="lazy" width={800} height={450} /></h3><p>{m.short}</p><small>{mr(m.lessons.length)} व्हिडिओ</small></Link></li>
+  ))}</ul>
 );
 
 export interface Card { slug: string; img: string; alt: string; topic: string; title: string; intro: string }

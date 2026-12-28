@@ -8,7 +8,7 @@ import Course from '@/models/Course';
 import User from '@/models/User';
 import { Price, Talk } from '@/components/site/Parts';
 import { learn, mr } from '@/lib/content';
-import { lessonName, lessonTime, moduleName, say } from '@/lib/course';
+import { chapterInfo, lessonName, lessonTime, say } from '@/lib/course';
 
 interface Props { params: { slug: string } }
 const find = async (slug: string) => { await dbConnect(); return Course.findOne({ slug, status: 'published' }).lean() as any; };
@@ -35,11 +35,20 @@ export default async function CourseDetailPage({ params }: Props) {
         <div>
           {silver ? <><h2>तुम्ही काय शिकाल?</h2><ul className="learn">{learn.map(l => <li key={l}>{l}</li>)}</ul></>
             : <><h2>या कोर्सविषयी</h2><p className="about">{c.description}</p></>}
-          <h2>कोर्समधील सर्व व्हिडिओ</h2><p>{mr(c.curriculum.length)} विषय, {mr(total)} व्हिडिओ. यादी पाहण्यासाठी विषयावर दाबा.</p>
-          <div className="acc">{c.curriculum.map((m: any, i: number) => (
-            <details key={i} open={i === (silver ? 1 : 0)}><summary>{moduleName(m.moduleTitle)}<small>{mr(m.lessons.length)} व्हिडिओ</small></summary>
-              <ol>{m.lessons.map((l: any, j: number) => <li key={j}>{lessonName(m.moduleTitle, l.title)} <small>{lessonTime(l)}</small></li>)}</ol></details>
-          ))}</div>
+          <h2>कोर्समधील विषय</h2><p>{mr(c.curriculum.length)} विषय, {mr(total)} व्हिडिओ.</p>
+          {c.curriculum.map((m: any, i: number) => {
+            const v = chapterInfo(m);
+            return (
+              <section className="vishay" id={`vishay-${i + 1}`} key={i}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {v.img && <img src={v.img} alt="" loading="lazy" width={800} height={450} />}
+                <div><h3>{v.title}</h3>{v.about && <p className="what">{v.about}</p>}
+                  {v.pdf && (owns || m.pdfOpen ? <a className="more" href={v.pdf} target="_blank" rel="noopener noreferrer">या विषयाची PDF उघडा</a> : <p className="tiny">या विषयाची PDF कोर्स घेतल्यावर मिळते.</p>)}</div>
+                <details><summary>व्हिडिओंची यादी<small>{mr(m.lessons.length)} व्हिडिओ</small></summary>
+                  <ol>{m.lessons.map((l: any, j: number) => <li key={j}>{lessonName(m.moduleTitle, l.title)} <small>{lessonTime(l)}</small></li>)}</ol></details>
+              </section>
+            );
+          })}
         </div>
         <div className="offer">
           {owns ? <><h2>हा कोर्स तुमच्याकडे आहे.</h2><Link className="btn" href={`/my-courses/${id}`}>कोर्स पुढे पाहा</Link></>

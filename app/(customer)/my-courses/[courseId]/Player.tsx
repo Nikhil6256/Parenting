@@ -57,6 +57,9 @@ export default function Player({ courseId, title, modules, media, first }: Props
         <p className="msg bad" role="status">{problem}</p>
         {clip?.note && <p className="note">{clip.note}</p>}
         {clip?.pdf && <a className="more" href={clip.pdf} target="_blank" rel="noopener noreferrer">या व्हिडिओची PDF उघडा</a>}
+        {(modules[now.mi].about || modules[now.mi].pdf) && <section className="chap"><h2>{modules[now.mi].title}: या विषयाबद्दल</h2>
+          {modules[now.mi].about && <p>{modules[now.mi].about}</p>}
+          {modules[now.mi].pdf && <a className="btn line" href={modules[now.mi].pdf} target="_blank" rel="noopener noreferrer">या विषयाची PDF उघडा</a>}</section>}
       </div>
       <nav className="list-side" aria-label="कोर्समधील व्हिडिओ">
         <h2>{title}</h2>

@@ -122,8 +122,6 @@ main>.course.list{background:var(--blush);color:var(--ink)}
 .detail h2{margin-bottom:16px}.learn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px;margin-bottom:60px}
 .learn li,.offer li{position:relative;padding-left:32px}
 .learn li::before,.offer li::before{content:'';position:absolute;left:4px;top:.5em;width:14px;height:7px;border:solid var(--rani);border-width:0 0 3px 3px;transform:rotate(-45deg)}
-.acc{margin-top:18px;border-top:1px solid var(--line)}.acc summary small{margin-left:auto;font-weight:500;color:var(--soft);white-space:nowrap}
-.acc ol{padding:0 0 22px;list-style:none}.acc ol li{padding:8px 0 8px 18px;border-left:3px solid var(--haldi)}
 .offer{position:sticky;top:100px;padding:28px;background:var(--blush);border-radius:16px}
 .offer .btn{width:100%;margin-top:16px}.offer ul{display:grid;gap:10px;margin-block:20px}
 .tiny{font-size:16px;color:var(--soft);margin-top:12px}
@@ -178,12 +176,22 @@ main>.auth{background:var(--blush);padding-block:clamp(28px,5vw,72px)}
 
 /* additions for the live app */
 .about{white-space:pre-wrap;font-size:20px;margin-bottom:56px}.detail .offer h2{font-size:26px;margin:0}
-.acc ol li{display:flex;justify-content:space-between;gap:16px}.acc ol small{color:var(--soft);flex:none}
 .wait,.notice{padding:clamp(24px,4vw,52px)}.notice .btn{margin-top:22px}.notice p{margin-top:8px}
 [data-page=lost]{display:grid;justify-items:start;gap:14px;padding-block:clamp(64px,12vw,140px)}
 select{appearance:auto}
 form .tick{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:0;font-weight:500;cursor:pointer}
 input[type=checkbox]{width:22px;height:22px;accent-color:var(--kunku);flex:none}
+
+/* chapters with a picture */
+.mods li{border:0!important;padding:0}.mods a{display:flex;flex-direction:column;flex:1;color:inherit;text-decoration:none}
+.mods img,.vishay img{width:100%;aspect-ratio:16/9;border-radius:12px}.mods p{margin-top:14px}.mods a:hover p{text-decoration:underline;text-underline-offset:4px}
+.vishay{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px 28px;align-items:start;padding-block:36px 8px}
+.vishay h3{font-size:27px;color:var(--kunku)}.what{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px}.vishay .tiny{margin-top:8px}
+.vishay details{grid-column:1/-1;border-top:1px solid var(--line);border-bottom-color:var(--line)}.vishay summary{min-height:56px;font-size:18px}.vishay summary small{margin-left:auto;font-weight:500;color:var(--soft);white-space:nowrap}
+.vishay ol{padding:0 0 22px;list-style:none}.vishay ol li{display:flex;justify-content:space-between;gap:16px;padding:8px 0 8px 18px;border-left:3px solid var(--haldi)}.vishay ol small{color:var(--soft);flex:none}
+.chap{margin-top:36px;padding-top:26px;border-top:1px solid var(--line)}.chap h2{font-size:25px}.chap p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 18px;max-width:62ch}
+.mod h3,.lab{display:block;margin:26px 0 4px}.mod .msg{margin-top:6px;font-weight:400}
+@media(max-width:760px){.vishay{grid-template-columns:minmax(0,1fr)}}
 
 /* ---- parent's dashboard ---- */
 .desk{min-height:100vh;background:#fff}

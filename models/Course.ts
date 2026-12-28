@@ -11,6 +11,9 @@ export interface ILesson {
 
 export interface IModule {
   moduleTitle: string;
+  about?: string;
+  pdf?: { file: string; name: string };
+  pdfOpen?: boolean;
   lessons: ILesson[];
 }
 
@@ -46,6 +49,9 @@ const LessonSchema = new Schema<ILesson>({
 
 const ModuleSchema = new Schema<IModule>({
   moduleTitle: { type: String, required: true },
+  about: { type: String, trim: true },
+  pdf: { type: new Schema({ file: { type: String, required: true }, name: { type: String, required: true } }, { _id: false }) },
+  pdfOpen: { type: Boolean },
   lessons: [LessonSchema],
 });
 
