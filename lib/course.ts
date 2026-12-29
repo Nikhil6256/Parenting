@@ -12,8 +12,8 @@ const names: Record<string, string> = {
   'Day 2 - Concious Breathing': 'Day 2 - Conscious Breathing',
 };
 const stress: Record<string, string> = {
-  'Video 7': 'Making a bad thing look much bigger', 'Video 8': 'Taking everything personally', 'Video 9': 'Wanting everything to be perfect',
-  'Video 10': 'Judging everything from one event', 'Video 11': 'Quickly judging things as good or bad', 'Video 12': 'Blaming others', 'Video 13': 'Taking all the blame yourself',
+  'Video 7': 'Overestimating Negatives', 'Video 8': 'Internalizing', 'Video 9': 'Perfectionism',
+  'Video 10': 'Overgeneralizing', 'Video 11': 'Judgmentalism', 'Video 12': 'Laying the Blame', 'Video 13': 'Taking the Blame',
 };
 
 /** Corrected wording for text saved in the course. Anything the admin renames is shown exactly as typed. */
