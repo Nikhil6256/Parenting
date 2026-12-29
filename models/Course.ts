@@ -3,6 +3,7 @@ import mongoose, { Schema, Document, models, model } from 'mongoose';
 export interface ILesson {
   title: string;
   videoUrl?: string;
+  extraUrl?: string;
   duration?: number;
   isFree: boolean;
   pdfUrl?: string;
@@ -44,6 +45,7 @@ const PdfSchema = new Schema({ file: { type: String, required: true }, name: { t
 const LessonSchema = new Schema<ILesson>({
   title: { type: String, required: true },
   videoUrl: { type: String },
+  extraUrl: { type: String, trim: true },
   duration: { type: Number, default: 0 },
   isFree: { type: Boolean, default: false },
   pdfUrl: { type: String },

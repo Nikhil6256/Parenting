@@ -1,7 +1,7 @@
-// सर्व मराठी मजकूर येथे आहे. All site copy lives here, separate from the layout.
+// All site copy lives here, separate from the layout. Rupali's own words and the articles are in Marathi; the rest is in English.
 
 export const site = {
-  email: 'rupalidabade999@gmail.com',
+  email: 'rupsdabade@gmail.com',
   phone: '98221 76300',
   tel: '+919822176300',
   instagram: 'https://www.instagram.com/rupalidabade999/',
@@ -34,40 +34,31 @@ export const situations = [
   },
 ];
 
-const videos = (n: number, from = 1) => Array.from({ length: n }, (_, i) => `व्हिडिओ ${mr(from + i)}`);
-export function mr(n: string | number) { return String(n).replace(/\d/g, d => '०१२३४५६७८९'[Number(d)]); }
-
+/** The names match the chapter names in the course (without "Module 1:"). */
 export const modules = [
-  { title: 'सुरुवात', short: 'पहिल्या तीन दिवसांत पालकत्वाची ओळख.',
-    lessons: [1, 2, 3].flatMap(d => videos(5).map(v => `दिवस ${mr(d)}, ${v}`)) },
-  { title: 'शांत आई', short: 'चिडचिड कमी करून स्वतःची काळजी घेणे.',
-    lessons: ['परिचय', 'स्वतःवर प्रेम आणि स्वतःची काळजी', 'शांत राहण्याची C.A.L.M. पद्धत', 'मनाची शांतता बिघडवणाऱ्या गोष्टी', 'शांत राहण्यासाठी रोजच्या सवयी', 'शांत आईसाठी छोटी आव्हाने'] },
-  { title: 'मुलांशी घट्ट नाते', short: 'मुलांनी मनातले मोकळेपणाने सांगावे यासाठी.',
-    lessons: ['परिचय', 'मुलांशी नाते जोडण्याची पद्धत', 'रोजच्या आयुष्यातील खरे प्रसंग', 'नाते जपणाऱ्या रोजच्या सवयी', 'नात्यात दुरावा आणणाऱ्या गोष्टी', 'नाते घट्ट करण्याचे ७ दिवसांचे आव्हान'] },
-  { title: 'आनंदाने अभ्यास', short: 'मागे न लागता अभ्यासाची गोडी लावणे.',
-    lessons: ['परिचय', 'शिकण्याची L.E.A.R.N. पद्धत', 'शिकण्याच्या रोजच्या २० सवयी', 'शिकण्याची आवड कमी करणाऱ्या गोष्टी', 'पालकांसाठी AI ची मदत', 'आनंदाने शिकण्याचे ७ दिवसांचे आव्हान'] },
-  { title: 'मोबाईल आणि टीव्ही', short: 'भांडण न करता स्क्रीनचा वेळ कमी करणे.',
-    lessons: ['परिचय', 'मुलांना स्क्रीनची इतकी ओढ का लागते?', 'स्क्रीनचा मुलांच्या मेंदूवर काय परिणाम होतो?', 'S.M.A.R.T. पद्धत', 'भांडण न करता मोबाईल कसा काढून घ्यावा?', 'घरातले मोबाईलचे नियम', 'मोबाईलचा वापर मर्यादित ठेवणाऱ्या २० सवयी', 'संपूर्ण कुटुंबासाठी मोबाईलची शिस्त', 'AI ला विचारण्यासाठी तयार प्रश्नांचा संग्रह', 'स्क्रीनच्या योग्य वापराचे ७ दिवसांचे आव्हान'] },
-  { title: 'आत्मविश्वास', short: 'मूल न घाबरता बोलेल आणि प्रयत्न करेल यासाठी.',
-    lessons: ['परिचय', 'आत्मविश्वास असलेले मूल कसे घडते?', 'B.R.A.V.E. पद्धत', 'आत्मविश्वास वाढवणाऱ्या रोजच्या २० सवयी', 'आत्मविश्वास कमी करणाऱ्या गोष्टी', 'आत्मविश्वास वाढवण्याचे ७ दिवसांचे आव्हान'] },
-  { title: '२१ दिवसांची २१ आव्हाने', short: 'रोज एक छोटी कृती, लगेच करता येईल अशी.',
-    lessons: ['२१ दिवसांची ओळख', ...['कृतज्ञता व्यक्त करणे', 'श्वासाकडे लक्ष देणे', 'आपल्याला राग कशामुळे येतो ते ओळखणे', 'बोलण्याआधी क्षणभर थांबणे', 'आपल्याला नेमके काय हवे ते ठरवणे', 'मन लावून ऐकणे', 'मिठीतून जवळीक वाढवणे', 'मोबाईल दूर ठेवून एकत्र जेवणे', 'हवे ते चित्र मनात पाहणे', 'फक्त मुलासाठी १० मिनिटे', 'चांगल्या गोष्टींकडे लक्ष देणे', 'मुलातील चांगले गुण पाहणे', 'जबाबदारी स्वीकारणे', 'बोलण्याची भाषा बदलणे', 'मनातले लिहून काढणे', 'टायमरचा वापर करणे', 'एकमेकांचे आभार मानणे', 'माफीचे पत्र लिहिणे', 'आई-बाबांनी एकमताने वागणे आणि स्पष्ट बोलणे', 'कोणत्या गोष्टीवर वाद घालायचा ते ठरवणे', 'नवी सुरुवात'].map((t, i) => `दिवस ${mr(i + 1)}: ${t}`)] },
-  { title: 'ताण कमी करणे', short: 'पालकांच्या मनावरचा ताण हलका करण्याचे सोपे उपाय.',
-    lessons: ['परिचय', 'आनंदी मेंदू', 'जास्त ताणाचे दुष्परिणाम', 'सततचा थकवा', 'मूळ अनुभव आणि त्यावरची आपली प्रतिक्रिया', 'त्रास देणारे विचार ओळखणे', ...videos(8, 7), 'सर्व मुद्दे एकत्र जोडून पाहणे'] },
+  { title: 'Introduction', short: 'The basics of parenting, over the first three days.', count: 15 },
+  { title: 'Calm Mother Blueprint', short: 'Feel less irritated and take care of yourself.', count: 6 },
+  { title: 'Connected Parenting Blueprint', short: 'Build a bond where children share what is on their mind.', count: 6 },
+  { title: 'Happy Learning Blueprint', short: 'Help children enjoy studying, without running after them.', count: 6 },
+  { title: 'Smart Screen Blueprint', short: 'Reduce screen time without fights.', count: 10 },
+  { title: 'Confident Child Blueprint', short: 'Help your child speak up and try things without fear.', count: 6 },
+  { title: '21 Bonus Challenges', short: 'One small action every day that you can do right away.', count: 22 },
+  { title: 'Easy Stress Management', short: 'Simple ways for parents to feel less stressed.', count: 15 },
 ];
 
-export const chapterImage = (i: number) => `/images/vishay/vishay-${i + 1}.jpg`;
+// Pictures are cached for a year, so a changed picture needs a new file name.
+export const chapterImage = (i: number) => `/images/chapters/chapter-${i + 1}.jpg`;
 
 export const learn = [
-  'राग आला तरी स्वतःला शांत कसे ठेवावे',
-  'मुले ऐकतील असे कसे बोलावे',
-  'प्रेमाने नियम कसे लावावेत आणि ते कसे पाळावेत',
-  'वयानुसार मुलांच्या मनात काय चालते',
-  'मोबाईलवरून होणारी भांडणे कशी कमी करावीत',
-  'मुलांचा आत्मविश्वास कसा वाढवावा',
+  'How to stay calm even when you are angry',
+  'How to talk so that children listen',
+  'How to set rules with love, and keep them',
+  'What children think and feel at each age',
+  'How to have fewer fights over the phone',
+  'How to build your child’s confidence',
 ];
 
-// मूळ वेबसाईटवरील अभिप्राय, शब्दशः. Verbatim from the current site.
+// What parents wrote, word for word.
 export const reviews = [
   { text: 'आम्ही मुलांच्या शिस्तीबाबत खूप चिंतेत होतो. पण रुपाली मॅडमच्या मार्गदर्शनानंतर मुलांशी सकारात्मक संवाद कसा साधावा हे समजले. घरातील वातावरण आता खूप प्रसन्न राहते.', name: 'सागर व प्रियांका देशपांडे', place: 'पुणे' },
   { text: 'मुलांच्या भावना समजून घेणे आणि त्यांना योग्य दिशा देणे मला रुपाली मॅडमच्या कोर्समुळे शक्य झाले. माझ्या मुलाचा आत्मविश्वास खूप वाढला आहे.', name: 'सुप्रिया कुलकर्णी', place: 'कोल्हापूर' },
@@ -75,30 +66,30 @@ export const reviews = [
 ];
 
 export const faqs = [
-  ['कोर्स कोणत्या भाषेत आहे?', 'संपूर्ण कोर्स सोप्या मराठीत आहे.'],
-  ['कोणत्या वयाच्या मुलांच्या पालकांसाठी हा कोर्स आहे?', '१ ते १८ वर्षे वयाच्या मुलांच्या पालकांसाठी. लहान मुले (१ ते ३ वर्षे), शाळेत जाणारी मुले (४ ते १२ वर्षे) आणि किशोरवयीन मुले (१३ ते १८ वर्षे) अशा प्रत्येक टप्प्यासाठी यात मार्गदर्शन आहे.'],
-  ['कोर्स सुरू करण्याआधी काही माहिती असावी लागते का?', 'नाही. कोर्स अगदी पहिल्यापासून सुरू होतो. तुम्ही नवीन पालक असाल किंवा अनुभवी, तुम्हाला तो सहज समजेल.'],
-  ['घेतलेला कोर्स किती दिवस पाहता येतो?', 'आयुष्यभर. तुमच्या वेळेनुसार, हवा तेव्हा आणि हवा तितक्या वेळा पाहा.'],
-  ['पैसे कसे भरायचे? ते सुरक्षित आहे का?', 'हो, सुरक्षित आहे. तुम्ही UPI, Google Pay, PhonePe किंवा कार्डने पैसे भरू शकता. पैसे Razorpay या कंपनीच्या सुरक्षित सेवेतून भरले जातात.'],
-  ['पैसे परत मिळतात का?', 'नाही. हा ऑनलाईन कोर्स असल्यामुळे एकदा तो सुरू झाला, की पैसे परत मिळत नाहीत. त्यामुळे काही शंका असेल, तर कोर्स घेण्याआधी नक्की विचारा.'],
-  ['अडचण आली तर कोणाशी बोलायचे?', 'थेट आमच्याशी संपर्क साधा. 98221 76300 या क्रमांकावर फोन करा किंवा rupalidabade999@gmail.com या पत्त्यावर ईमेल पाठवा.'],
+  ['What language is the course in?', 'All the videos are in simple Marathi.'],
+  ['What age of children is this course for?', 'It is for parents of children aged 1 to 18. There is guidance for every stage: toddlers (1 to 3 years), school children (4 to 12 years) and teenagers (13 to 18 years).'],
+  ['Do I need to know anything before I start?', 'No. The course starts from the very beginning. It is easy to follow whether you are a new parent or an experienced one.'],
+  ['How long can I watch the course?', 'For life. Watch it at your own time, as many times as you like.'],
+  ['How do I pay? Is it safe?', 'Yes, it is safe. You can pay by UPI, Google Pay, PhonePe or card. Payments are handled securely by Razorpay.'],
+  ['Can I get a refund?', 'No. This is an online course, so there are no refunds once it has started. If you have any doubts, please ask us before you buy.'],
+  ['Who do I contact if I have a problem?', 'Contact us directly. Call 98221 76300 or email rupsdabade@gmail.com.'],
 ];
 
 export type Block = [string | null, string];
 export interface Post { slug: string; img: string; alt: string; date: string; topic: string; title: string; intro: string; body: Block[] }
 export const posts: Post[] = [
-  { slug: 'calm-during-meltdown', img: '/images/site/aai-bal.jpg', alt: 'बागेत बाळाला उचलून हसणारी आई', date: '१ ऑगस्ट २०२६', topic: 'राग आणि हट्ट',
+  { slug: 'calm-during-meltdown', img: '/images/site/aai-bal.jpg', alt: 'A mother laughing and holding up her baby in a garden', date: '1 August 2026', topic: 'Anger and tantrums',
     title: 'मूल खूप चिडले असताना स्वतः शांत कसे राहावे?',
     intro: 'मूल रडत, ओरडत असताना शांत राहणे अवघड जाते. अशा वेळी उपयोगी पडणारे पाच सोपे उपाय.',
     body: [
       [null, 'मूल खूप चिडते, तेव्हा त्याला स्वतःच्या भावना सांभाळता येत नाहीत. अशा वेळी आपल्यालाही राग येतो आणि हे लगेच थांबावे असे वाटते. पण आपण शांत राहिलो, तर हाच प्रसंग मुलाशी नाते घट्ट करण्याची संधी ठरतो.'],
-      ['१. थांबा आणि खोल श्वास घ्या', 'काहीही बोलण्याआधी तीन वेळा सावकाश, खोल श्वास घ्या. तुम्ही शांत दिसलात, की मुलालाही सुरक्षित वाटते.'],
-      ['२. आवाज खाली आणा', 'हळू आवाजात बोला. खाली बसा, म्हणजे मुलाच्या डोळ्यांत पाहून बोलता येईल. मूल ओरडत असेल, तरी तुम्ही ओरडू नका.'],
-      ['३. भावना समजून घ्या', '“तुला राग आला आहे, हे मला दिसते आहे. मी तुझ्याजवळच आहे,” असे म्हणा. भावना समजून घेणे म्हणजे चुकीच्या वागण्याला होकार देणे नव्हे.'],
-      ['४. मूल सुरक्षित आहे ना, ते पाहा', 'लागेल अशी वस्तू जवळ असेल, तर ती बाजूला करा. मुलाला जवळ घेतलेले नको असेल, तर जबरदस्ती करू नका. फक्त शेजारी बसून राहा.'],
-      ['५. आधी जवळ घ्या, मग समजवा', 'मूल पूर्ण शांत होईपर्यंत थांबा. त्यानंतरच काय झाले, यावर बोला. रागात असताना सांगितलेले मुलापर्यंत पोहोचत नाही.'],
+      ['1. थांबा आणि खोल श्वास घ्या', 'काहीही बोलण्याआधी तीन वेळा सावकाश, खोल श्वास घ्या. तुम्ही शांत दिसलात, की मुलालाही सुरक्षित वाटते.'],
+      ['2. आवाज खाली आणा', 'हळू आवाजात बोला. खाली बसा, म्हणजे मुलाच्या डोळ्यांत पाहून बोलता येईल. मूल ओरडत असेल, तरी तुम्ही ओरडू नका.'],
+      ['3. भावना समजून घ्या', '“तुला राग आला आहे, हे मला दिसते आहे. मी तुझ्याजवळच आहे,” असे म्हणा. भावना समजून घेणे म्हणजे चुकीच्या वागण्याला होकार देणे नव्हे.'],
+      ['4. मूल सुरक्षित आहे ना, ते पाहा', 'लागेल अशी वस्तू जवळ असेल, तर ती बाजूला करा. मुलाला जवळ घेतलेले नको असेल, तर जबरदस्ती करू नका. फक्त शेजारी बसून राहा.'],
+      ['5. आधी जवळ घ्या, मग समजवा', 'मूल पूर्ण शांत होईपर्यंत थांबा. त्यानंतरच काय झाले, यावर बोला. रागात असताना सांगितलेले मुलापर्यंत पोहोचत नाही.'],
     ] },
-  { slug: 'screen-time-rethink', img: '/images/site/baba-mulga.jpg', alt: 'मुलासोबत बसून एकत्र पाहणारे बाबा', date: '२८ जुलै २०२६', topic: 'मोबाईल आणि टीव्ही',
+  { slug: 'screen-time-rethink', img: '/images/site/baba-mulga.jpg', alt: 'A father sitting and watching with his son', date: '28 July 2026', topic: 'Screen time',
     title: 'मूल किती वेळ पाहते, यापेक्षा काय पाहते हे महत्त्वाचे',
     intro: 'फक्त घड्याळ लावून उपयोग नाही. मूल काय पाहते आणि कोणासोबत पाहते, याकडेही लक्ष द्या.',
     body: [
@@ -107,29 +98,29 @@ export const posts: Post[] = [
       ['सोबत बसून पाहा', 'जमेल तेव्हा मुलासोबत बसा. “त्या मुलीला आता कसे वाटत असेल?”, “तू असतास तर काय केले असतेस?” असे प्रश्न विचारा.'],
       ['काही वेळ मोबाईलशिवाय ठेवा', 'जेवताना कोणीही मोबाईल पाहणार नाही, असा नियम सगळ्यांसाठी करा. झोपण्याच्या एक तास आधी मोबाईल आणि टीव्ही बंद करा. त्यामुळे झोप चांगली लागते.'],
     ] },
-  { slug: 'discipline-indian-parents', img: '/images/site/kutumb.jpg', alt: 'सोफ्यावर एकत्र बसलेले आई, बाबा आणि मूल', date: '२० जुलै २०२६', topic: 'शिस्त',
+  { slug: 'discipline-indian-parents', img: '/images/site/kutumb.jpg', alt: 'Mother, father and child sitting together on a sofa', date: '20 July 2026', topic: 'Discipline',
     title: 'शिस्त म्हणजे शिक्षा नव्हे',
     intro: 'शिस्त लावणे म्हणजे धाक दाखवणे नाही, तर शिकवणे. हा एक बदल घरातली रोजची भांडणे कमी करतो.',
     body: [
       [null, 'आपल्याकडे शिस्त म्हटले, की धाक आणि सांगितलेले निमूटपणे ऐकणे असेच अनेकदा डोळ्यांसमोर येते. पण शिस्तीचा खरा अर्थ आहे शिकवणे.'],
-      ['१. शिक्षा करण्याऐवजी मार्ग दाखवा', 'शिक्षेमुळे मुलाच्या मनात राग साठतो किंवा ते गोष्टी लपवू लागते. काय चुकले आणि पुढच्या वेळी काय करता येईल, हे शांतपणे सांगितले, तर मूल स्वतः विचार करायला शिकते.'],
-      ['२. नियम स्पष्ट ठेवा', 'नियम मोजके आणि समजतील असे असावेत. आज एक आणि उद्या दुसरे, असे करू नका. नियम पाळायला लावताना आवाज चढवण्याची गरज नसते.'],
-      ['३. आधी स्वतः तसे वागा', 'मुले आपण काय सांगतो यापेक्षा आपण कसे वागतो, ते पाहून शिकतात. आपण राग कसा आवरतो आणि चूक झाल्यावर माफी कशी मागतो, हे ती रोज पाहत असतात.'],
+      ['1. शिक्षा करण्याऐवजी मार्ग दाखवा', 'शिक्षेमुळे मुलाच्या मनात राग साठतो किंवा ते गोष्टी लपवू लागते. काय चुकले आणि पुढच्या वेळी काय करता येईल, हे शांतपणे सांगितले, तर मूल स्वतः विचार करायला शिकते.'],
+      ['2. नियम स्पष्ट ठेवा', 'नियम मोजके आणि समजतील असे असावेत. आज एक आणि उद्या दुसरे, असे करू नका. नियम पाळायला लावताना आवाज चढवण्याची गरज नसते.'],
+      ['3. आधी स्वतः तसे वागा', 'मुले आपण काय सांगतो यापेक्षा आपण कसे वागतो, ते पाहून शिकतात. आपण राग कसा आवरतो आणि चूक झाल्यावर माफी कशी मागतो, हे ती रोज पाहत असतात.'],
     ] },
 ];
 
 export const privacy: Block[] = [
-  [null, 'तुमची माहिती सुरक्षित ठेवणे ही आमची जबाबदारी आहे. आम्ही कोणती माहिती घेतो आणि ती कशासाठी वापरतो, हे येथे सांगितले आहे.'],
-  ['१. आम्ही कोणती माहिती घेतो?', 'तुम्ही स्वतः दिलेली माहितीच आम्ही घेतो: तुमचे नाव, ईमेल पत्ता आणि पैसे भरण्यासाठी लागणारी माहिती. पैसे भरण्याची माहिती Razorpay ही कंपनी सुरक्षितपणे हाताळते.'],
-  ['२. ही माहिती कशासाठी वापरतो?', 'तुम्हाला कोर्स पाहता यावा, पैसे सुरक्षितपणे भरता यावेत आणि महत्त्वाच्या सूचना मिळाव्यात, एवढ्यासाठीच आम्ही ही माहिती वापरतो.'],
-  ['३. माहिती सुरक्षित कशी राहते?', 'माहितीच्या सुरक्षिततेसाठी आम्ही योग्य ती काळजी घेतो. तुमच्या कार्डची किंवा बँकेची माहिती आमच्याकडे कधीही साठवली जात नाही.'],
-  ['४. काही प्रश्न असल्यास', 'rupalidabade999@gmail.com या पत्त्यावर ईमेल पाठवा.'],
+  [null, 'Keeping your information safe is our responsibility. This page explains what information we collect and how we use it.'],
+  ['1. What information do we collect?', 'Only what you give us yourself: your name, your email address, the questions and comments you write, and the details needed for payment. Razorpay handles the payment details securely.'],
+  ['2. What do we use it for?', 'Only to let you watch the course, pay safely and receive important messages. Your name is shown next to the comments you write under a video. Other parents who have the course can see them.'],
+  ['3. How is it kept safe?', 'We take proper care to protect your information. We never store your card or bank details.'],
+  ['4. Questions?', 'Email us at rupsdabade@gmail.com.'],
 ];
 
 export const terms: Block[] = [
-  [null, 'Rise With Rupali वर तुमचे स्वागत आहे. ही वेबसाईट वापरताना किंवा कोर्स घेताना तुम्हाला पुढील अटी मान्य आहेत, असे समजले जाते.'],
-  ['१. कोर्स पाहण्याचा अधिकार', 'कोर्स घेतल्यानंतर तुम्ही तो आयुष्यभर पाहू शकता. हा कोर्स फक्त तुमच्या स्वतःच्या वापरासाठी आहे.'],
-  ['२. पैसे परत मिळण्याबाबत', 'हा ऑनलाईन कोर्स असल्यामुळे एकदा तो पाहण्याची सोय मिळाली, की पैसे परत दिले जात नाहीत. कोर्स उघडताना काही तांत्रिक अडचण आली, तर rupalidabade999@gmail.com या पत्त्यावर कळवा.'],
-  ['३. कोर्सचे हक्क', 'कोर्समधील सर्व व्हिडिओ आणि साहित्याचे हक्क Rise With Rupali कडे आहेत. ते इतरांना पाठवणे, विकणे किंवा त्यांची नक्कल करणे बेकायदेशीर आहे.'],
-  ['४. काही प्रश्न असल्यास', 'rupalidabade999@gmail.com या पत्त्यावर ईमेल पाठवा.'],
+  [null, 'Welcome to Rise With Rupali. By using this website or buying a course, you agree to the terms below.'],
+  ['1. Your access to the course', 'Once you buy a course, you can watch it for life. The course is for your personal use only.'],
+  ['2. Refunds', 'This is an online course, so there are no refunds once you have been given access. If you have a technical problem opening the course, tell us at rupsdabade@gmail.com.'],
+  ['3. Ownership', 'All videos and material in the course belong to Rise With Rupali. Sharing, selling or copying them is against the law.'],
+  ['4. Questions?', 'Email us at rupsdabade@gmail.com.'],
 ];

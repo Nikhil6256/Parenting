@@ -17,9 +17,9 @@ async function target(req: NextRequest) {
   await dbConnect();
   const found = await Course.findById(course).lean() as any;
   const m = found?.curriculum.find((x: any) => String(x._id) === chapter);
-  if (!m) return no('हा विषय सापडला नाही. कोर्स आधी जतन करा.', 404);
+  if (!m) return no('This chapter was not found. Save the course first.', 404);
   const l = lesson && m.lessons.find((x: any) => String(x._id) === lesson);
-  if (lesson && !l) return no('हा व्हिडिओ सापडला नाही. कोर्स आधी जतन करा.', 404);
+  if (lesson && !l) return no('This video was not found. Save the course first.', 404);
   const at = `curriculum.$[m].${lesson ? 'lessons.$[l].' : ''}pdf`;
   const id = (s: string) => new mongoose.Types.ObjectId(s);
   const set = (pdf?: { file: string; name: string }) => Course.updateOne({ _id: course }, pdf ? { $set: { [at]: pdf } } : { $unset: { [at]: 1 } },
@@ -37,17 +37,17 @@ export async function POST(req: NextRequest) {
     if (!/^[0-9a-f-]{36}$/.test(file) || file === t.old || !Number.isInteger(n) || !Number.isInteger(of) || of < 1 || of > MAX_PARTS || n < 0 || n >= of) return no('Bad request');
     const data = Buffer.from(await req.arrayBuffer());
     if (!data.length || data.length > PART) return no('Bad request');
-    if (n === 0 && !data.subarray(0, 1024).includes('%PDF-')) return no('ही फाईल PDF नाही. PDF फाईल निवडा.');
+    if (n === 0 && !data.subarray(0, 1024).includes('%PDF-')) return no('This file is not a PDF. Please choose a PDF file.');
 
     await PdfPart.updateOne({ file, n }, { data }, { upsert: true });
     if (n < of - 1) return NextResponse.json({ ok: true });
 
-    if (await PdfPart.countDocuments({ file, n: { $lt: of } }) !== of) return no('PDF पूर्ण पोहोचली नाही. पुन्हा प्रयत्न करा.');
+    if (await PdfPart.countDocuments({ file, n: { $lt: of } }) !== of) return no('The PDF did not upload fully. Please try again.');
     const pdf = { file, name: (t.q.get('name') || 'PDF').slice(0, 200) };
     await t.set(pdf);
     if (t.old) await PdfPart.deleteMany({ file: t.old });
     return NextResponse.json({ pdf });
-  } catch (e) { console.error('chapter-pdf upload', e); return no('PDF जोडता आली नाही. पुन्हा प्रयत्न करा.', 500); }
+  } catch (e) { console.error('chapter-pdf upload', e); return no('The PDF could not be added. Please try again.', 500); }
 }
 
 export async function DELETE(req: NextRequest) {
@@ -57,5 +57,5 @@ export async function DELETE(req: NextRequest) {
     await t.set();
     if (t.old) await PdfPart.deleteMany({ file: t.old });
     return NextResponse.json({ ok: true });
-  } catch (e) { console.error('chapter-pdf delete', e); return no('PDF काढता आली नाही. पुन्हा प्रयत्न करा.', 500); }
+  } catch (e) { console.error('chapter-pdf delete', e); return no('The PDF could not be removed. Please try again.', 500); }
 }

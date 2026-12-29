@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
     }
 
     if (looksAutomated(body)) {
-      return NextResponse.json({ error: 'खाते उघडता आले नाही. हे पान पुन्हा उघडा, तुमचे खरे नाव लिहा आणि परत प्रयत्न करा.' }, { status: 400 });
+      return NextResponse.json({ error: 'We could not create the account. Reload this page, type your real name and try again.' }, { status: 400 });
     }
 
     const { name, email, password } = result.data;

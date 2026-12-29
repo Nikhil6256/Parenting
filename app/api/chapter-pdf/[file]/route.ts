@@ -10,14 +10,14 @@ import PdfPart from '@/models/PdfPart';
 export async function GET(_req: NextRequest, { params }: { params: { file: string } }) {
   await dbConnect();
   const course = await Course.findOne({ $or: [{ 'curriculum.pdf.file': params.file }, { 'curriculum.lessons.pdf.file': params.file }] }).lean() as any;
-  if (!course) return new NextResponse('PDF सापडली नाही.', { status: 404 });
+  if (!course) return new NextResponse('PDF not found.', { status: 404 });
   const chapter = course.curriculum.find((m: any) => m.pdf?.file === params.file);
   const pdf = chapter?.pdf ?? course.curriculum.flatMap((m: any) => m.lessons).find((l: any) => l.pdf?.file === params.file).pdf;
 
   if (!(chapter?.pdfOpen && course.status === 'published')) {
     const user = (await getServerSession(authOptions))?.user;
     const may = user?.role === 'owner' || (user?.id && await User.exists({ _id: user.id, purchasedCourses: course._id }));
-    if (!may) return new NextResponse('ही PDF फक्त कोर्स घेतलेल्या पालकांसाठी आहे.', { status: 403 });
+    if (!may) return new NextResponse('This PDF is only for parents who bought the course.', { status: 403 });
   }
 
   const parts = PdfPart.find({ file: params.file }).sort({ n: 1 }).lean().cursor();

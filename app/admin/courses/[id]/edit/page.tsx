@@ -10,5 +10,5 @@ export default async function EditCourse({ params }: { params: { id: string } })
   await dbConnect();
   const c = await Course.findById(params.id).lean() as any;
   if (!c) notFound();
-  return <><div className="board-head"><h1>{say(c.title)}: बदल करा</h1></div><CourseForm course={JSON.parse(JSON.stringify(c))} /></>;
+  return <><div className="board-head"><h1>Edit {say(c.title)}</h1></div><CourseForm course={JSON.parse(JSON.stringify(c))} /></>;
 }

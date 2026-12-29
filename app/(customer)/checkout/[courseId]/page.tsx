@@ -11,7 +11,7 @@ import { formatPrice } from '@/lib/utils';
 import { say } from '@/lib/course';
 import PayButton from './PayButton';
 
-export const metadata: Metadata = { title: 'पैसे भरा' };
+export const metadata: Metadata = { title: 'Payment' };
 export const dynamic = 'force-dynamic';
 
 export default async function CheckoutPage({ params }: { params: { courseId: string } }) {
@@ -25,16 +25,16 @@ export default async function CheckoutPage({ params }: { params: { courseId: str
   const amount = c.discountPrice || c.price;
   return (
     <div className="desk-main pay">
-      <h1>कोर्ससाठी पैसे भरा</h1>
+      <h1>Pay for the course</h1>
       <dl>
-        <div><dt>कोर्स</dt><dd>{say(c.title)}</dd></div>
-        {amount < c.price && <><div><dt>मूळ किंमत</dt><dd>{formatPrice(c.price)}</dd></div><div><dt>सूट</dt><dd>− {formatPrice(c.price - amount)}</dd></div></>}
-        <div className="sum"><dt>एकूण</dt><dd>{formatPrice(amount)}</dd></div>
+        <div><dt>Course</dt><dd>{say(c.title)}</dd></div>
+        {amount < c.price && <><div><dt>Full price</dt><dd>{formatPrice(c.price)}</dd></div><div><dt>Discount</dt><dd>− {formatPrice(c.price - amount)}</dd></div></>}
+        <div className="sum"><dt>Total</dt><dd>{formatPrice(amount)}</dd></div>
       </dl>
-      <PayButton courseId={id} label={`${formatPrice(amount)} भरा`} name={session?.user?.name || ''} email={session?.user?.email || ''} />
-      <p className="tiny">UPI, Google Pay, PhonePe किंवा कार्ड चालेल. पैसे Razorpay च्या सुरक्षित सेवेतून भरले जातात.</p>
-      <p className="tiny">कोर्स सुरू झाल्यावर पैसे परत मिळत नाहीत. <Link href="/terms">अटी आणि नियम</Link> वाचा.</p>
-      <p><Link className="more" href={`/courses/${c.slug}`}>कोर्सच्या माहितीकडे परत जा</Link></p>
+      <PayButton courseId={id} label={`Pay ${formatPrice(amount)}`} name={session?.user?.name || ''} email={session?.user?.email || ''} />
+      <p className="tiny">You can use UPI, Google Pay, PhonePe or a card. Payments are handled securely by Razorpay.</p>
+      <p className="tiny">There are no refunds once the course has started. Please read the <Link href="/terms">terms</Link>.</p>
+      <p><Link className="more" href={`/courses/${c.slug}`}>Back to course details</Link></p>
     </div>
   );
 }

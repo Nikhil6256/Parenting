@@ -9,5 +9,5 @@ export default async function EditPost({ params }: { params: { id: string } }) {
   await dbConnect();
   const post = await BlogPost.findById(params.id).lean();
   if (!post) notFound();
-  return <><div className="board-head"><h1>लेखात बदल करा</h1></div><PostForm post={JSON.parse(JSON.stringify(post))} /></>;
+  return <><div className="board-head"><h1>Edit article</h1></div><PostForm post={JSON.parse(JSON.stringify(post))} /></>;
 }

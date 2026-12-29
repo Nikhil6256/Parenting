@@ -16,15 +16,15 @@ function problem(form: HTMLFormElement): [HTMLInputElement, string] | null {
   for (const el of Array.from(form.elements) as HTMLInputElement[]) {
     if (!el.willValidate || el.validity.valid) continue;
     const v = el.validity;
-    return [el, v.valueMissing ? 'ही माहिती भरणे आवश्यक आहे.' : v.typeMismatch ? 'पत्ता बरोबर आहे का, ते तपासा.'
-      : v.tooShort ? `किमान ${el.minLength.toLocaleString('mr-IN')} अक्षरे हवीत.` : 'ही माहिती पुन्हा तपासा.'];
+    return [el, v.valueMissing ? 'please fill this in.' : v.typeMismatch ? 'please check that this is correct.'
+      : v.tooShort ? `use at least ${el.minLength} characters.` : 'please check this again.'];
   }
   const get = (n: string) => form.elements.namedItem(n) as HTMLInputElement | null;
   const a = get('newPassword') ?? get('password'), b = get('confirmPassword');
-  return a && b && a.value !== b.value ? [b, 'दोन्ही पासवर्ड सारखे नाहीत.'] : null;
+  return a && b && a.value !== b.value ? [b, 'the two passwords do not match.'] : null;
 }
 
-/** One form behaviour for the whole site: Marathi errors next to the button, focus on the wrong field. */
+/** One form behaviour for the whole site: errors next to the button, focus on the wrong field. */
 export default function Form({ submit, busy, onSend, children, after, className }: Props) {
   const [state, setState] = useState<{ kind: '' | 'bad' | 'good'; text: string }>({ kind: '', text: '' });
   const [sending, setSending] = useState(false);
@@ -47,7 +47,7 @@ export default function Form({ submit, busy, onSend, children, after, className 
       if (text) { form.reset(); setSending(false); }
       setState({ kind: 'good', text: text || '' });
     } catch (err: any) {
-      setState({ kind: 'bad', text: err?.message || 'काहीतरी चुकले. पुन्हा प्रयत्न करा.' });
+      setState({ kind: 'bad', text: err?.message || 'Something went wrong. Please try again.' });
       setSending(false);
     }
   };
@@ -66,25 +66,25 @@ export function Field({ id, label, type = 'text', ...rest }: { id: string; label
   return <><label htmlFor={id}>{label}</label><input id={id} name={id} type={type} required {...rest} /></>;
 }
 
-// Server messages are in English; parents see Marathi.
+// Clearer wording for some server messages.
 const known: [RegExp, string][] = [
-  [/already exists/i, 'या ईमेलने आधीच खाते आहे. लॉगिन करा.'],
-  [/current password is incorrect/i, 'सध्याचा पासवर्ड चुकीचा आहे.'],
-  [/current password required/i, 'आधी सध्याचा पासवर्ड लिहा.'],
-  [/expired|invalid.*link/i, 'ही लिंक आता चालत नाही. नवीन लिंक मागवा.'],
-  [/invalid email|valid email/i, 'ईमेल पत्ता बरोबर आहे का, ते तपासा.'],
-  [/at least 10/i, 'प्रश्न थोडा सविस्तर लिहा. किमान १० अक्षरे हवीत.'],
+  [/already exists/i, 'There is already an account with this email. Please log in.'],
+  [/current password is incorrect/i, 'The current password is wrong.'],
+  [/current password required/i, 'Enter your current password first.'],
+  [/expired|invalid.*link/i, 'This link no longer works. Please ask for a new one.'],
+  [/invalid email|valid email/i, 'Please check that the email address is correct.'],
+  [/at least 10/i, 'Please write a little more. At least 10 characters.'],
 ];
 
 export async function api(url: string, method: string, body: unknown) {
   let r: Response;
   try {
     r = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-  } catch { throw new Error('इंटरनेट सुरू आहे का, ते तपासा आणि पुन्हा प्रयत्न करा.'); }
+  } catch { throw new Error('Please check your internet connection and try again.'); }
   const data = await r.json().catch(() => ({}));
   if (!r.ok) {
     const m = String(data.error || '');
-    throw new Error(known.find(([re]) => re.test(m))?.[1] ?? (/[\u0900-\u097f]/.test(m) ? m : 'काहीतरी चुकले. पुन्हा प्रयत्न करा.'));
+    throw new Error(known.find(([re]) => re.test(m))?.[1] ?? (r.status < 500 && m ? m : 'Something went wrong. Please try again.'));
   }
   return data;
 }

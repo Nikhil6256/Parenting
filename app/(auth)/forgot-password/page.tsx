@@ -5,11 +5,11 @@ import Form, { Field, api } from '@/components/site/Form';
 
 export default function ForgotPasswordPage() {
   return (
-    <Form submit="लिंक पाठवा" busy="लिंक पाठवत आहे…"
-      onSend={async v => { await api('/api/auth/forgot-password', 'POST', { email: v.email }); return 'या ईमेलने खाते असेल, तर लिंक पाठवली आहे. तुमचा ईमेल तपासा.'; }}
-      after={<p className="tiny"><Link href="/login">लॉगिनकडे परत जा</Link></p>}>
-      <h1>पासवर्ड विसरलात?</h1><p>तुमचा ईमेल लिहा. नवीन पासवर्ड ठेवण्यासाठी आम्ही लिंक पाठवू.</p>
-      <Field id="email" label="ईमेल पत्ता" type="email" autoComplete="email" />
+    <Form submit="Send link" busy="Sending link…"
+      onSend={async v => { await api('/api/auth/forgot-password', 'POST', { email: v.email }); return 'If there is an account with this email, we have sent a link. Please check your inbox and spam folder.'; }}
+      after={<p className="tiny"><Link href="/login">Back to login</Link></p>}>
+      <h1>Forgot your password?</h1><p>Enter your email. We will send you a link to set a new password.</p>
+      <Field id="email" label="Email address" type="email" autoComplete="email" />
     </Form>
   );
 }

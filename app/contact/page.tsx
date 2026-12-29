@@ -2,15 +2,15 @@ import type { Metadata } from 'next';
 import ContactForm from './ContactForm';
 import { site } from '@/lib/content';
 
-export const metadata: Metadata = { title: 'संपर्क', description: 'रुपाली मॅडमशी फोन, ईमेल किंवा संदेशाद्वारे संपर्क साधा.' };
+export const metadata: Metadata = { title: 'Contact', description: 'Contact Rupali by phone, email or message.' };
 
 export default function ContactPage() {
   return (
     <>
-      <section className="intro"><div className="wrap"><h1>मनात प्रश्न आहे? मोकळेपणाने विचारा.</h1><p>तुमच्या संदेशाला २४ तासांच्या आत उत्तर मिळेल.</p></div></section>
+      <section className="intro"><div className="wrap"><h1>Have a question? Just ask.</h1><p>You will get a reply within 24 hours.</p></div></section>
       <section className="contact"><div className="wrap"><ContactForm />
-        <div className="ways"><h2>थेट बोलायचे असेल, तर</h2>
-          <a href={`tel:${site.tel}`}><small>फोन</small>{site.phone}</a><a href={`mailto:${site.email}`}><small>ईमेल</small>{site.email}</a><a href={site.instagram}><small>इन्स्टाग्राम</small>@rupalidabade999</a><p><small>पत्ता</small>सांगली, महाराष्ट्र</p></div>
+        <div className="ways"><h2>Talk to us directly</h2>
+          <a href={`tel:${site.tel}`}><small>Phone</small>{site.phone}</a><a href={`mailto:${site.email}`}><small>Email</small>{site.email}</a><a href={site.instagram}><small>Instagram</small>@rupalidabade999</a><p><small>Address</small>Sangli, Maharashtra</p></div>
       </div></section>
     </>
   );

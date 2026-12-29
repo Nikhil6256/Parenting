@@ -298,3 +298,15 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--kunku);flex:none}
   .edit .cols{grid-template-columns:minmax(0,1fr)}.les{grid-template-columns:28px minmax(0,1fr);padding:14px 0;border-top:1px solid var(--line)}.les>:nth-child(n+3){grid-column:2}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---- comments and the second video ---- */
+.also{margin-top:36px}.also h2,.talk h2{font-size:25px;margin-bottom:14px}
+.talk{margin-top:40px;padding-top:26px;border-top:1px solid var(--line)}
+.talk form .btn{margin-top:12px}.talk .msg{min-height:0;margin-top:8px}
+.talk ul{list-style:none;padding:0}.talk li{padding:18px 0;border-top:1px solid var(--line)}.talk>ul{margin-top:22px}
+.talk li ul{margin-top:14px;padding-left:20px;border-left:3px solid var(--haldi)}.talk li li{padding:10px 0;border:0}
+.talk li p{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:2px;max-width:62ch}
+.who-said{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center}.who-said b{overflow-wrap:anywhere}.who-said small{color:var(--soft)}.who-said em{padding:2px 9px;border-radius:5px;background:var(--haldi);color:var(--ink);font:700 14px/1.5 Mukta,sans-serif}
+.talk li button:not(.btn){min-height:44px;margin-right:20px;padding:0;border:0;background:none;color:var(--kunku);font:700 17px Mukta,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.les .extra{grid-column:2/-1}
+.tbl .said{white-space:pre-wrap;overflow-wrap:anywhere;max-width:52ch}

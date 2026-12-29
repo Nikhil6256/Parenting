@@ -1,5 +1,5 @@
 import Link from 'next/link';
 
 export default function NotFound() {
-  return <div className="wrap" data-page="lost"><h1>हे पान सापडले नाही</h1><p>पत्ता चुकला असेल किंवा हे पान हलवले असेल.</p><Link className="btn" href="/">मुख्यपृष्ठावर जा</Link></div>;
+  return <div className="wrap" data-page="lost"><h1>Page not found</h1><p>The address may be wrong, or the page may have moved.</p><Link className="btn" href="/">Go to home page</Link></div>;
 }

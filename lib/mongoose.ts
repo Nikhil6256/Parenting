@@ -25,8 +25,11 @@ async function dbConnect(): Promise<typeof mongoose> {
   if (!cached.promise) {
     cached.promise = mongoose.connect(MONGODB_URI, {
       bufferCommands: false,
-      serverSelectionTimeoutMS: 3000,
-    });
+      // Many visitors at once start several copies of the site. Each copy keeps few connections and lets idle ones go.
+      maxPoolSize: 10,
+      maxIdleTimeMS: 60000,
+      serverSelectionTimeoutMS: 8000,
+    }).catch(e => { cached.promise = null; throw e; }); // the next visitor tries again
   }
 
   cached.conn = await cached.promise;

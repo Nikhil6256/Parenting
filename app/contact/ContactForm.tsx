@@ -4,12 +4,12 @@ import Form, { Field, api } from '@/components/site/Form';
 
 export default function ContactForm() {
   return (
-    <Form submit="संदेश पाठवा" busy="संदेश पाठवत आहे…" onSend={async v => { await api('/api/contact', 'POST', v); return 'तुमचा संदेश मिळाला. २४ तासांच्या आत उत्तर मिळेल.'; }}>
-      <h2>संदेश पाठवा</h2>
-      <Field id="name" label="तुमचे नाव" autoComplete="name" minLength={2} maxLength={100} />
-      <Field id="email" label="ईमेल पत्ता" type="email" autoComplete="email" />
-      <Field id="subject" label="कशाबद्दल विचारायचे आहे?" minLength={3} maxLength={200} />
-      <label htmlFor="message">तुमचा प्रश्न</label><textarea id="message" name="message" rows={5} required minLength={10} maxLength={5000} />
+    <Form submit="Send a message" busy="Sending…" onSend={async v => { await api('/api/contact', 'POST', v); return 'We have received your message. You will get a reply within 24 hours.'; }}>
+      <h2>Send a message</h2>
+      <Field id="name" label="Your name" autoComplete="name" minLength={2} maxLength={100} />
+      <Field id="email" label="Email address" type="email" autoComplete="email" />
+      <Field id="subject" label="What is it about?" minLength={3} maxLength={200} />
+      <label htmlFor="message">Your question</label><textarea id="message" name="message" rows={5} required minLength={10} maxLength={5000} />
     </Form>
   );
 }

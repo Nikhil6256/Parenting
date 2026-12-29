@@ -12,11 +12,11 @@ export default function UserBar() {
   return (
     <header className="desk-top"><div className="wrap">
       <Link className="brand" href="/"><Logo /><span>Rise With Rupali</span></Link>
-      <nav aria-label="माझे खाते">
-        <Link href="/my-courses" aria-current={at('/my-courses')}>माझे कोर्स</Link>
-        <Link href="/profile" aria-current={at('/profile')}>माझी माहिती</Link>
-        {data?.user?.role === 'owner' && <Link href="/admin">ॲडमिन</Link>}
-        <button type="button" onClick={() => signOut({ callbackUrl: '/' })}>बाहेर पडा</button>
+      <nav aria-label="My account">
+        <Link href="/my-courses" aria-current={at('/my-courses')}>My courses</Link>
+        <Link href="/profile" aria-current={at('/profile')}>My profile</Link>
+        {data?.user?.role === 'owner' && <Link href="/admin">Admin</Link>}
+        <button type="button" onClick={() => signOut({ callbackUrl: '/' })}>Log out</button>
       </nav>
     </div></header>
   );

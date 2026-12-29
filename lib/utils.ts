@@ -3,7 +3,7 @@ export function cn(...inputs: string[]) {
 }
 
 export function formatPrice(amount: number, currency = 'INR') {
-  return new Intl.NumberFormat('mr-IN', {
+  return new Intl.NumberFormat('en-IN', {
     style: 'currency',
     currency,
     maximumFractionDigits: 0,
@@ -11,7 +11,7 @@ export function formatPrice(amount: number, currency = 'INR') {
 }
 
 export function formatDate(date: string | Date) {
-  return new Date(date).toLocaleDateString('mr-IN', {
+  return new Date(date).toLocaleDateString('en-IN', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -95,4 +95,10 @@ export function formatBunnyVideoUrl(url: string, defaultLibraryId?: string): str
   }
 
   return trimmed;
+}
+
+/** Player address for the optional second video of a lesson. Empty when it is not a YouTube link. */
+export function extraVideo(url?: string) {
+  const id = (url || '').trim().match(/^(?:https?:\/\/)?(?:www\.|m\.)?(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})(?![\w-])/)?.[1];
+  return id ? `https://www.youtube.com/embed/${id}` : '';
 }

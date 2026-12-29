@@ -42,9 +42,9 @@ export default function Error({
 
   return (
     <div className="wrap" data-page="lost">
-      <h1>{isChunkError ? 'वेबसाईट नुकतीच बदलली आहे' : 'काहीतरी चुकले'}</h1>
-      <p>{isChunkError ? 'नवीन पान पाहण्यासाठी पुन्हा उघडा.' : 'हे पान उघडता आले नाही. पुन्हा प्रयत्न करा.'}</p>
-      <div className="row"><button className="btn" type="button" onClick={handleReset}>पुन्हा उघडा</button><Link className="more" href="/">मुख्यपृष्ठावर जा</Link></div>
+      <h1>{isChunkError ? 'The website was just updated' : 'Something went wrong'}</h1>
+      <p>{isChunkError ? 'Reload to see the new page.' : 'This page could not be opened. Please try again.'}</p>
+      <div className="row"><button className="btn" type="button" onClick={handleReset}>Reload</button><Link className="more" href="/">Go to home page</Link></div>
     </div>
   );
 }

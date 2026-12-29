@@ -10,7 +10,7 @@ export default function LoginPage() {
   const back = query.get('callbackUrl');
   const login = async (v: Record<string, string>) => {
     const r = await signIn('credentials', { email: v.email, password: v.password, redirect: false });
-    if (!r || r.error) throw new Error('ईमेल किंवा पासवर्ड चुकीचा आहे.');
+    if (!r || r.error) throw new Error('The email or password is wrong.');
     const s = await getSession();
     const owner = s?.user?.role === 'owner';
     const to = safeBack(back);
@@ -18,11 +18,11 @@ export default function LoginPage() {
     window.location.href = owner ? (to.startsWith('/admin') ? to : '/admin') : to && !to.startsWith('/admin') ? to : '/my-courses';
   };
   return (
-    <Form submit="लॉगिन करा" busy="लॉगिन करत आहे…" onSend={login}
-      after={<p className="tiny"><Link href="/forgot-password">पासवर्ड विसरलात?</Link><br />खाते नाही? <Link href={`/signup${back ? `?callbackUrl=${encodeURIComponent(back)}` : ''}`}>नवीन खाते उघडा</Link></p>}>
-      <h1>लॉगिन करा</h1><p>{query.get('error') === 'AccessDenied' ? 'ते पान फक्त ॲडमिनसाठी आहे. ॲडमिन खात्याने लॉगिन करा.' : 'तुमचे कोर्स पाहण्यासाठी ईमेल आणि पासवर्ड लिहा.'}</p>
-      <Field id="email" label="ईमेल पत्ता" type="email" autoComplete="email" />
-      <Field id="password" label="पासवर्ड" type="password" autoComplete="current-password" />
+    <Form submit="Log in" busy="Logging in…" onSend={login}
+      after={<p className="tiny"><Link href="/forgot-password">Forgot your password?</Link><br />No account yet? <Link href={`/signup${back ? `?callbackUrl=${encodeURIComponent(back)}` : ''}`}>Create an account</Link></p>}>
+      <h1>Log in</h1><p>{query.get('error') === 'AccessDenied' ? 'That page is only for the admin. Please log in with the admin account.' : 'Enter your email and password to see your courses.'}</p>
+      <Field id="email" label="Email address" type="email" autoComplete="email" />
+      <Field id="password" label="Password" type="password" autoComplete="current-password" />
     </Form>
   );
 }

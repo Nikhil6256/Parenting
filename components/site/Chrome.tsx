@@ -7,7 +7,7 @@ import { useSession } from 'next-auth/react';
 import Logo from './Logo';
 import { site } from '@/lib/content';
 
-const nav = [['/', 'मुख्यपृष्ठ'], ['/about', 'रुपालींविषयी'], ['/courses', 'कोर्स'], ['/blog', 'लेख'], ['/contact', 'संपर्क']];
+const nav = [['/', 'Home'], ['/about', 'About Rupali'], ['/courses', 'Courses'], ['/blog', 'Articles'], ['/contact', 'Contact']];
 // The dashboards and checkout bring their own top bar.
 const ownBar = /^\/(admin|my-courses|profile|checkout)(\/|$)/;
 
@@ -20,16 +20,16 @@ export function Header() {
   const on = (h: string) => (h === '/' ? path === '/' : path.startsWith(h));
   return (
     <>
-      <a className="skip" href="#main">थेट मजकुराकडे जा</a>
+      <a className="skip" href="#main">Skip to content</a>
       <header className={`top${open ? ' open' : ''}`}><div className="wrap">
         <Link className="brand" href="/"><Logo /><span>Rise With Rupali</span></Link>
-        <button className="menu" type="button" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>{open ? 'बंद करा' : 'मेनू'}</button>
-        <nav id="nav" aria-label="मुख्य मेनू">
+        <button className="menu" type="button" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
+        <nav id="nav" aria-label="Main menu">
           {nav.map(([h, t]) => <Link key={h} href={h} aria-current={on(h) ? 'page' : undefined}>{t}</Link>)}
           {session ? (
-            <Link className="btn small" href={session.user.role === 'owner' ? '/admin' : '/my-courses'}>{session.user.role === 'owner' ? 'ॲडमिन' : 'माझे कोर्स'}</Link>
+            <Link className="btn small" href={session.user.role === 'owner' ? '/admin' : '/my-courses'}>{session.user.role === 'owner' ? 'Admin' : 'My courses'}</Link>
           ) : (
-            <><Link href="/login" aria-current={path === '/login' ? 'page' : undefined}>लॉगिन</Link><Link className="btn small" href="/courses">कोर्स पाहा</Link></>
+            <><Link href="/login" aria-current={path === '/login' ? 'page' : undefined}>Log in</Link><Link className="btn small" href="/courses">See the course</Link></>
           )}
         </nav>
       </div></header>
@@ -43,10 +43,10 @@ export function Footer() {
   return (
     <footer className="foot"><div className="wrap">
       <div><Link className="brand" href="/"><Logo /><span>Rise With Rupali</span></Link>
-        <p>मुलांना समजून घेत, प्रेमाने वाढवू इच्छिणाऱ्या मराठी पालकांसाठी.</p></div>
-      <nav aria-label="तळटीप मेनू">{nav.slice(1).map(([h, t]) => <Link key={h} href={h}>{t}</Link>)}<Link href="/my-courses">माझे कोर्स</Link></nav>
-      <address><a href={`tel:${site.tel}`}>{site.phone}</a><a href={`mailto:${site.email}`}>{site.email}</a><a href={site.instagram}>इन्स्टाग्राम</a><span>सांगली, महाराष्ट्र</span></address>
-      <p className="legal"><span>© २०२६ Rise With Rupali. सर्व हक्क राखीव.</span><Link href="/privacy">गोपनीयता धोरण</Link><Link href="/terms">अटी आणि नियम</Link></p>
+        <p>For Marathi parents who want to understand their children and raise them with love.</p></div>
+      <nav aria-label="Footer menu">{nav.slice(1).map(([h, t]) => <Link key={h} href={h}>{t}</Link>)}<Link href="/my-courses">My courses</Link></nav>
+      <address><a href={`tel:${site.tel}`}>{site.phone}</a><a href={`mailto:${site.email}`}>{site.email}</a><a href={site.instagram}>Instagram</a><span>Sangli, Maharashtra</span></address>
+      <p className="legal"><span>© 2026 Rise With Rupali. All rights reserved.</span><Link href="/privacy">Privacy policy</Link><Link href="/terms">Terms and conditions</Link></p>
     </div></footer>
   );
 }
